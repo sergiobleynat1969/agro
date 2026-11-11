@@ -1,0 +1,40 @@
+# Certificados y material privado
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+.env
+.env.*
+# Bases de datos históricas
+*.s3db
+*.s3db-wal
+*.s3db-shm
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+# Compilaciones, drivers y componentes de terceros por revisar
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/publish/
+*.exe
+*.dll
+*.msi
+*.sys
+*.pdb
+*.suo
+*.user
+*.ttf
+*.otf
+*.woff
+# Paquetes y auditoría forense
+*.rar
+*.zip
+*.7z
+AUDITORIA_PRIVADA/
+AGRO_recuperado/
+AGRO.rar

@@ -1,0 +1,7 @@
+* text=auto
+*.md text eol=lf
+*.vb text
+*.cs text
+*.s3db -text
+*.exe -text
+*.dll -text
