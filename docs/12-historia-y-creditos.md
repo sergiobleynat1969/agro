@@ -4,6 +4,10 @@ Desarrollo argentino de computadora agrícola de precisión, discontinuado comer
 
 En una exposición, integrantes del equipo recibieron comentarios verbales muy favorables de representantes de John Deere. **No se interpretarán como aval corporativo, certificación ni comparación demostrada**.
 
+## Autoría de interfaz gráfica
+
+El desarrollador del software confirmó el 11 de noviembre de 2026 que diseñó personalmente las gráficas en Corel, las convirtió a GIF y las editó en Photoshop. Autorizó utilizarlas en la recuperación y eventual liberación del proyecto. Se conservará la autoría y se priorizarán los recursos originales. Véase [interfaz histórica](13-interfaz-historica.md). Esto no supone derechos sobre todas las bibliotecas de terceros ni sobre los diseños electrónicos y firmware de colaboradores.
+
 ## Evidencias a recopilar
 - Fechas de versiones y ensayos, ubicación y condiciones de pruebas.
 - Fotografías, videos, diagramas y resultados de campo con permiso de difusión.
