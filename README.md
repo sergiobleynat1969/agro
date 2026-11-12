@@ -17,6 +17,12 @@ Según sus desarrolladores, el sistema se utilizó satisfactoriamente en **cinco
 - Sensores infrarrojos de paso de semillas, sensores de rotación, interfaz USB–CAN y controladores de motores paso a paso propios.
 - Simuladores de navegación, sensores y bancos de ensayo.
 
+## Archivo visual de AGRO
+
+Las [24 fotografías editadas de la tablet y sus tres láminas](docs/galeria/README.md) fueron capturadas el **11 de noviembre de 2026** sobre una de las máquinas del proyecto que todavía funciona, según su autor. Documentan la interfaz histórica de aproximadamente 2015–2018; los nombres de trabajos y máquinas fueron reemplazados por datos ficticios en las imágenes que los contenían.
+
+![AGRO — Interfaz histórica](docs/galeria/img/agro-galeria-01.jpg)
+
 ## Propósito del repositorio
 
 **Preservar lo que ya construimos, no reescribirlo.** Ordenar y documentar las fuentes originales, versiones, simuladores y protocolos, con trazabilidad y reconocimiento a quienes participaron. Las versiones históricas no se mezclarán ni modificarán silenciosamente.
