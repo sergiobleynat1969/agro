@@ -14,5 +14,6 @@ La prioridad es conservar, ordenar y documentar el desarrollo original, sin port
 10. [Plan de recuperación](10-plan-de-recuperacion.md)
 11. [Decisiones pendientes](11-decisiones-pendientes.md)
 12. [Historia y reconocimiento](12-historia-y-creditos.md)
+13. [Interfaz histórica y autoría de recursos gráficos](13-interfaz-historica.md)
 
 **Estado:** todos los documentos son preliminares; la reconstrucción requiere contraste por variante y autorización de los autores. El repositorio está privado.
