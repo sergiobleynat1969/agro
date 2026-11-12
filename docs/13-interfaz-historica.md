@@ -6,7 +6,7 @@ El autor del software original confirmó el 11 de noviembre de 2026 que **diseñ
 
 Este testimonio permite atribuir las gráficas originales de la aplicación a su creador. **No equivale a una revisión de licencias de DLL, bibliotecas, controladores, tipografías u otros materiales de terceros**, ni a autorización sobre diseños electrónicos o firmware realizados por colaboradores.
 
-Las fotografías remitidas al proyecto son documentación de una instalación histórica en una computadora con pantalla táctil. Su fecha exacta, equipo, versión del ejecutable y autoría de cada fotografía todavía deben etiquetarse. Las primeras imágenes fueron compartidas en dos lotes de 20 y 4 fotos. Las imágenes aún no se han incorporado como archivos al repositorio.
+Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por el autor del software sobre la tablet de una de las máquinas que **todavía funciona**, según su testimonio. Documentan una interfaz del desarrollo histórico de aproximadamente 2015–2018, pero **no fueron capturadas en 2015**. Llegaron en dos lotes de 20 y 4 imágenes. La variante exacta del ejecutable aún está pendiente de identificar. Sus versiones recortadas/sanitizadas, con nombres ficticios, están incorporadas en el [PR de la galería #8](https://github.com/sergiobleynat1969/agro/pull/8); los originales no se subirán sin editar.
 
 ## Elementos y pantallas identificados visualmente
 
@@ -35,7 +35,7 @@ Las fotografías remitidas al proyecto son documentación de una instalación hi
 1. Localizar los GIF/recursos referenciados por `Principal.resx`, `Principal.Designer.vb` y demás formularios.
 2. Buscar los diseños fuente `.cdr` de Corel y `.psd` de Photoshop si todavía existen; no inventar ni sustituir originales.
 3. Comparar hashes entre variantes; mantener la procedencia exacta de cada recurso.
-4. Incorporar fotografías solo tras revisar que no expongan datos de lotes, clientes, matrículas o terceros.
+4. Publicar exclusivamente recortes/ediciones con nombres de máquinas, trabajos y lotes sustituidos por ejemplos ficticios; la galería del PR #8 utiliza fotografías reales editadas, no recreaciones de IA.
 5. Publicar la galería histórica con pies que indiquen versión, fecha confirmada o aproximada y explicación de los controles.
 6. Conservar los GIF originales incluso si en el futuro se crea una presentación de documentación moderna.
 
