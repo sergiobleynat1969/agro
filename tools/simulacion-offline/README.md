@@ -61,3 +61,12 @@ Genera tres archivos ficticios: marcha, parada y solo cuerpos, veinte tramas por
 **Validación local realizada el 13/11/2026:** 18 pruebas en total (8 anteriores GPS/CAN + 10 nuevas de telemetría) aprobadas con Node.js 22.16.0; 20 tramas de marcha y 20 solo-cuerpos generadas y reconocidas (sin hardware). Ver explicación y referencias exactas al código histórico en [protocolo de telemetría](../../docs/simuladores/PROTOCOLO_TELEMETRIA_AGRO.md).
 
 **No se implementó puente COM ni conexión a la máquina.** No publicar el inspector como reemplazo o simulador certificado del protocolo de campo.
+
+
+### Fragmentación de la comunicación serie
+
+También está disponible src/telemetry-stream.mjs. La clase AgroAsciiStream reconstruye, **solo en memoria**, mensajes L…Z/F cuando se reciben como fragmentos arbitrarios de caracteres; puede combinar variantes anteriores, descartar basura y resincronizarse tras una trama corrupta. No abre un puerto serie ni es un sustituto del receptor original.
+
+Cinco pruebas adicionales cubren fragmentación, concatenación de formatos, errores, mensajes incompletos y límite de memoria. **Suite conjunta: 23/23 pruebas aprobadas localmente el 13/11/2026** con Node.js 22.16.0.
+
+Las funciones solo validan forma y valores crudos. Se necesitarán capturas obtenidas exclusivamente en COM virtuales para comprobar la compatibilidad con el VB.NET original.
