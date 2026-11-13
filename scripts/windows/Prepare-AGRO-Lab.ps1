@@ -1,93 +1,146 @@
 <#
-Crea una copia de laboratorio de AGRO VRT III. No ejecuta el software.
-No requiere GitHub Actions ni descarga dependencias.
-Ejemplo:
-  powershell -ExecutionPolicy Bypass -File .\scripts\windows\Prepare-AGRO-Lab.ps1
-  powershell -ExecutionPolicy Bypass -File .\scripts\windows\Prepare-AGRO-Lab.ps1 -Build
+Preparacion MANUAL de AGRO en VM Windows aislada.
+Sin ejecucion de la computadora, descargas ni GitHub Actions.
+Uso:
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\Prepare-AGRO-Lab.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\Prepare-AGRO-Lab.ps1 -LegacyDllDirectory C:\AGRO\DLL -Build
 #>
+[CmdletBinding()]
 param(
-    [string]$ProjectPath = "",
-    [string]$LabPath = "",
-    [switch]$Build
+ [string]$ProjectPath = "",
+ [string]$LabPath = "",
+ [string]$LegacyDllDirectory = "",
+ [switch]$Build
 )
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference="Stop"
 Set-StrictMode -Version Latest
-if ($env:OS -ne "Windows_NT") {
-    throw "Este procedimiento requiere Windows y una VM aislada."
-}
+if ($env:OS -ne "Windows_NT") { throw "Usar solo VM Windows aislada." }
+$repo=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..\..")).Path
 if ([string]::IsNullOrWhiteSpace($ProjectPath)) {
-    $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-    $ProjectPath = Join-Path $repo "software\computadora-vbnet\vrt-iii"
+    $ProjectPath=Join-Path $repo "software\computadora-vbnet\vrt-iii"
 }
-$project = (Resolve-Path -LiteralPath $ProjectPath).Path
-if (-not (Test-Path -LiteralPath (Join-Path $project "computadora.sln"))) {
-    throw "No se encontro computadora.sln en $project"
+$project=(Resolve-Path -LiteralPath $ProjectPath).Path
+if (-not (Test-Path -LiteralPath (Join-Path $project "computadora.sln") -PathType Leaf)) {
+    throw "No existe computadora.sln: $project"
 }
 if ([string]::IsNullOrWhiteSpace($LabPath)) {
-    $LabPath = Join-Path $env:TEMP ("AGRO_VRT_III_LAB_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+    $LabPath=Join-Path $env:TEMP ("AGRO_VRT_III_LAB_"+(Get-Date -Format "yyyyMMdd_HHmmss"))
 }
-if (Test-Path -LiteralPath $LabPath) {
-    throw "La carpeta de destino ya existe: $LabPath. Escoja otra para evitar sobrescrituras."
+if (Test-Path -LiteralPath $LabPath) { throw "El destino ya existe: $LabPath" }
+if (-not [string]::IsNullOrWhiteSpace($LegacyDllDirectory)) {
+    $LegacyDllDirectory=(Resolve-Path -LiteralPath $LegacyDllDirectory).Path
+    if (-not (Test-Path -LiteralPath $LegacyDllDirectory -PathType Container)) { throw "No existe $LegacyDllDirectory" }
 }
 New-Item -ItemType Directory -Path $LabPath -Force | Out-Null
 Get-ChildItem -LiteralPath $project -Force | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $LabPath -Recurse -Force
 }
-$target = Join-Path $LabPath "bin\Debug\Textures"
-New-Item -ItemType Directory -Path $target -Force | Out-Null
-$roots = @(
-    (Join-Path $LabPath "Textures"),
-    (Join-Path $LabPath "assets\legacy-runtime\Textures")
-)
-foreach ($root in $roots) {
-    if (-not (Test-Path -LiteralPath $root)) { throw "No se encontro la carpeta: $root" }
+
+# Texturas: se prefiere la copia original de runtime al superponerla al final.
+$runtime=Join-Path $LabPath "bin\Debug\Textures"
+New-Item -ItemType Directory -Path $runtime -Force | Out-Null
+foreach ($root in @((Join-Path $LabPath "Textures"),(Join-Path $LabPath "assets\legacy-runtime\Textures"))) {
+    if (-not (Test-Path -LiteralPath $root -PathType Container)) { throw "Faltan texturas: $root" }
     Get-ChildItem -LiteralPath $root -Recurse -File | ForEach-Object {
-        $relative = $_.FullName.Substring($root.Length).TrimStart('\','/')
-        $destination = Join-Path $target $relative
-        $folder = Split-Path -Parent $destination
-        New-Item -ItemType Directory -Path $folder -Force | Out-Null
-        Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
+        $relative=$_.FullName.Substring($root.Length).TrimStart('\','/')
+        $dest=Join-Path $runtime $relative
+        New-Item -ItemType Directory -Path (Split-Path -Parent $dest) -Force | Out-Null
+        Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
     }
 }
-# Alias de compatibilidad solo en la copia del laboratorio.
-$aliases = @{
-    "skybox_botton.jpg" = "skybox_bottom.jpg"
-    "skybox_botton_noche.jpg" = "skybox_bottom_noche.jpg"
+$aliasMap=@{ "skybox_botton.jpg"="skybox_bottom.jpg"; "skybox_botton_noche.jpg"="skybox_bottom_noche.jpg" }
+foreach ($alias in $aliasMap.Keys) {
+    $source=Join-Path $runtime $aliasMap[$alias]
+    if (Test-Path -LiteralPath $source -PathType Leaf) {
+        Copy-Item -LiteralPath $source -Destination (Join-Path $runtime $alias) -Force
+    } else { Write-Warning "No se pudo crear alias $alias" }
 }
-foreach ($alias in $aliases.Keys) {
-    $original = Join-Path $target $aliases[$alias]
-    $aliasPath = Join-Path $target $alias
-    if (Test-Path -LiteralPath $original) {
-        Copy-Item -LiteralPath $original -Destination $aliasPath -Force
-    } else {
-        Write-Warning "No se encontro el original para $alias"
+
+# DLL historicas proporcionadas por el propietario; nunca se descargan o publican.
+[xml]$xml=Get-Content -LiteralPath (Join-Path $LabPath "computadora.vbproj") -Encoding UTF8 -Raw
+$refs=@($xml.SelectNodes("//*[local-name()='Reference']"))
+$names=@()
+foreach ($node in $refs) {
+    $hint=$node.SelectSingleNode("./*[local-name()='HintPath']")
+    if ($null -ne $hint) { $names+=(($node.GetAttribute("Include") -split ",")[0].Trim()) }
+}
+$names=@($names | Sort-Object -Unique)
+$bin=Join-Path $LabPath "bin\Debug"
+New-Item -ItemType Directory -Path $bin -Force | Out-Null
+$imports=@()
+if (-not [string]::IsNullOrWhiteSpace($LegacyDllDirectory)) {
+    foreach ($name in $names) {
+        $src=Join-Path $LegacyDllDirectory ($name+".dll")
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { continue }
+        $dest=Join-Path $bin ($name+".dll")
+        Copy-Item -LiteralPath $src -Destination $dest -Force
+        $imports += [pscustomobject]@{ assembly=$name; sha256=(Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash.ToLowerInvariant(); source=$src }
     }
 }
-$required = @(
-    "DotSpatial.Data.dll", "DotSpatial.Projections.dll",
-    "DotSpatial.Serialization.dll", "DotSpatial.Topology.dll",
-    "OpenTK.dll", "OpenTK.Compatibility.dll", "OpenTK.GLControl.dll",
-    "System.Data.SQLite.dll", "QuickFont.dll", "SQLiteBulkInsert.dll",
-    "Triangle.dll", "JoyApi.dll"
-)
-$missing = @($required | Where-Object {
-    -not (Test-Path -LiteralPath (Join-Path $LabPath ("bin\Debug\" + $_)))
-})
-Write-Host "Laboratorio creado en: $LabPath"
-Write-Host ("Dependencias DLL ausentes en bin\Debug: " + $missing.Count)
-foreach ($item in $missing) { Write-Warning ("Pendiente: " + $item) }
-Write-Warning "No conectar GPS, CAN, motores ni maquinaria durante la recuperacion inicial."
-if (-not $Build) {
-    Write-Host "No se ejecuto el programa ni se intento compilar."
-    exit 0
+if ($imports.Count -gt 0) {
+    $imports | Export-Csv -LiteralPath (Join-Path $LabPath "DLL_IMPORTADAS_SOLO_LAB.csv") -NoTypeInformation -Encoding UTF8
 }
-$msbuild = Get-Command "MSBuild.exe" -ErrorAction SilentlyContinue
-if (-not $msbuild) {
-    throw "MSBuild.exe no esta disponible en PATH. Instalar herramientas de compilacion Visual Studio compatibles."
+$redirected=@()
+foreach ($node in $refs) {
+    $hint=$node.SelectSingleNode("./*[local-name()='HintPath']")
+    if ($null -eq $hint) { continue }
+    $name=(($node.GetAttribute("Include") -split ",")[0].Trim())
+    if (Test-Path -LiteralPath (Join-Path $bin ($name+".dll")) -PathType Leaf) {
+        $hint.InnerText="bin\Debug\"+$name+".dll"
+        $redirected+=$name
+    }
 }
-$solution = Join-Path $LabPath "computadora.sln"
-$log = Join-Path $LabPath "build.log"
-& $msbuild.Source $solution /t:Build /p:Configuration=Debug /p:Platform=x86 /p:GenerateManifests=false /p:SignManifests=false /v:normal /fl /flp:logfile=$log
-$exitCode = $LASTEXITCODE
-Write-Host "Resultado de MSBuild: $exitCode. Registro: $log"
-exit $exitCode
+# Exclusivamente en el .vbproj de la COPIA: retirar certificados no redistribuidos.
+foreach ($name in @("ManifestKeyFile","ManifestCertificateThumbprint","AssemblyOriginatorKeyFile")) {
+    foreach ($n in @($xml.SelectNodes("//*[local-name()='$name']"))) {
+        [void]$n.ParentNode.RemoveChild($n)
+    }
+}
+foreach ($n in @($xml.SelectNodes("//*[local-name()='None']"))) {
+    if ($n.GetAttribute("Include") -match '\.(pfx|p12|snk)$') { [void]$n.ParentNode.RemoveChild($n) }
+}
+foreach ($name in @("GenerateManifests","SignManifests","SignAssembly")) {
+    foreach ($n in @($xml.SelectNodes("//*[local-name()='$name']"))) { $n.InnerText="false" }
+}
+$xml.Save((Join-Path $LabPath "computadora.vbproj"))
+
+@(
+    "AGRO VRT III - CAMBIOS SOLO DE LABORATORIO",
+    "Fuente: $project",
+    "Destino: $LabPath",
+    "VB.NET original no modificado.",
+    "Texturas y alias agregados unicamente a bin\Debug\Textures.",
+    "Certificados PFX/SNK y firmas de manifiestos omitidos en .vbproj local.",
+    ("DLL importadas desde una carpeta del usuario: "+$imports.Count),
+    ("HintPath redirigidos: "+($redirected -join ", ")),
+    "La licencia historica puede no funcionar: se anonimizaron dos valores TripleDES del fuente.",
+    "PROHIBIDO CONECTAR GPS, CAN, MOTORES O MAQUINARIA EN ESTA FASE."
+) | Set-Content -LiteralPath (Join-Path $LabPath "CAMBIOS_SOLO_LAB.txt") -Encoding UTF8
+
+$audit=Join-Path $repo "scripts\windows\Test-AGRO-Project.ps1"
+if (Test-Path -LiteralPath $audit -PathType Leaf) {
+    & $audit -ProjectPath $LabPath -ReportPath (Join-Path $LabPath "AGRO_preflight.json")
+} else { Write-Warning "Falta auditor: $audit" }
+Write-Host "Copia de laboratorio preparada: $LabPath"
+if (-not $Build) { Write-Host "NO se compilo ni ejecuto la aplicacion."; return }
+
+# Construir puede ejecutar tareas MSBuild antiguas: EXCLUSIVAMENTE en VM aislada.
+$cmd=Get-Command "MSBuild.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+$msbuild=$null
+if ($null -ne $cmd) { $msbuild=$cmd.Source }
+if ([string]::IsNullOrWhiteSpace($msbuild)) {
+    $programX86=[Environment]::GetFolderPath("ProgramFilesX86")
+    $vswhere=Join-Path $programX86 "Microsoft Visual Studio\Installer\vswhere.exe"
+    if (Test-Path -LiteralPath $vswhere -PathType Leaf) {
+        $msbuild=& $vswhere -latest -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
+    }
+}
+if ([string]::IsNullOrWhiteSpace($msbuild) -or -not (Test-Path -LiteralPath $msbuild -PathType Leaf)) {
+    throw "MSBuild no disponible. Instalar Build Tools y targeting pack .NET Framework 4.5.1 en la VM."
+}
+$log=Join-Path $LabPath "AGRO_build.log"
+& $msbuild (Join-Path $LabPath "computadora.sln") "/t:Build" "/p:Configuration=Debug" "/p:Platform=x86" "/p:GenerateManifests=false" "/p:SignManifests=false" "/p:SignAssembly=false" "/v:normal" "/fl" ("/flp:logfile="+$log+";verbosity=diagnostic")
+$exitCode=$LASTEXITCODE
+Write-Host "MSBuild devolvio $exitCode; log: $log"
+if ($exitCode -ne 0) { throw "Compilacion incompleta; revisar $log y AGRO_preflight.json" }
+Write-Host "Compilacion finalizada. NO se ejecuto el programa."
