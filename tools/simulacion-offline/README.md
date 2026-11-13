@@ -1,8 +1,8 @@
-# Generador GPS sintético, completamente offline
+# Ensayos offline de AGRO: GPS y estructura CAN ASCII
 
-Herramienta **nueva** para producir archivos de ensayo NMEA RMC; no es una migración del software AGRO ni un emulador completo de tractor, motores o CAN.
+Estas herramientas **nuevas** solo generan archivos y analizan cadenas. **No abren puertos COM/USB/CAN, no hacen networking y no controlan maquinaria**. No portan ni reescriben los algoritmos originales.
 
-Requisitos: **Node.js 20+**, sin npm install ni dependencias. Ejecutar:
+Requieren Node.js 20 o posterior, sin dependencias externas:
 
 ~~~bash
 cd tools/simulacion-offline
@@ -10,10 +10,29 @@ npm test
 npm run fixtures
 ~~~
 
-Los tres archivos resultantes, en fixtures/, contienen 40 sentencias cada uno, 5 Hz, con latitud/longitud ficticia, fecha fija y checksum XOR NMEA. Escenarios: **straight** (recta), **curve** (cambio progresivo de rumbo) y **stop** (detención).
+La ejecución local de referencia finalizó con **8 pruebas aprobadas** (GPS y CAN).
 
-**Seguridad:** solo lee y escribe archivos. No abre puertos, sockets, USB, CAN ni interfaces de control. La geometría simple que genera puntos de prueba NO sustituye el modelo Vincenty ni los modelos tractor/sembradora del código VB.NET histórico.
+## GPS sintético
 
-El objetivo posterior es alimentar la entrada de un programa original restaurado a través de un par de COM virtuales dentro de una **VM sin maquinaria conectada** y comparar los estados visuales/diagnósticos.
+El generador crea archivos de 40 sentencias `$GPRMC` a 5 Hz, con coordenadas y fecha de **ensayo ficticias**, NMEA XOR y terminación CRLF:
 
-El código fue contrastado con la estructura de mensajes de `simulador con volante/Emisor.vb`: $GPRMC, latitud/longitud, velocidad en nudos, curso, fecha, XOR y CRLF. No se infiere compatibilidad real hasta ejecutar el sistema.
+- `fixtures/straight.nmea`: avance recto.
+- `fixtures/curve.nmea`: cambio progresivo de rumbo.
+- `fixtures/stop.nmea`: detención.
+
+Los datos GPS emulan únicamente el **formato de entrada**, NO el modelo cinemático tractor-sembradora ni la precisión Vincenty originales.
+
+## Inspector pasivo de CAN ASCII
+
+`src/slcan.mjs` inspecciona líneas de texto similares a las usadas por `mensajeria/emisor can/Form1.vb`, de forma totalmente offline:
+
+- `S5`, `O` y `C` como ejemplos de comandos de un adaptador.
+- Tramas `T` extendidas: identificador hexadecimal de 8 dígitos, longitud DLC 0–8 y datos hexadecimales de tamaño coherente.
+
+Puede decodificar la **estructura**, pero **NO** el significado de los bytes de motores/sembradora ni un protocolo completo. El archivo `fixtures/slcan_ejemplo_sintetico.txt` es exclusivamente una secuencia de prueba. Nunca enviarlo al bus CAN ni a una ECU.
+
+## Preparación para ensayos históricos
+
+Los proyectos VB.NET originales están inventariados en `docs/simuladores/INVENTARIO_HISTORICO.md`. Las fuentes exactas y DLL separadas se entregan al autor en ZIP **privados**, no incluidos en GitHub. La rama contiene un script para verificar e importar en forma local los 255 archivos de código originales a `simuladores/historicos/`.
+
+**Pendiente:** compilar los originales en VM Windows, configurar COM virtuales sin interfaces físicas, y comprobar compatibilidad y telemetría. No se ha efectuado esta integración.
