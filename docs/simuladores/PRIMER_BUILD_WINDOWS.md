@@ -40,3 +40,34 @@ Las soluciones históricas de los tres proyectos prioritarios declaran **Visual 
 - No confundir las trayectorias ficticias del generador Node.js con validaciones de la precisión de AGRO.
 
 Los primeros ensayos funcionales serán **por COM virtuales dentro de la VM**, con datos falsos y sin dispositivos externos; su integración todavía no se ha ejecutado.
+
+
+## Preparación automatizada pero local (sin ejecutar los simuladores)
+
+Se agregó **scripts/windows/Prepare-AGRO-Simulator-Lab.ps1** en el PR #10. Evita copiar a mano las bibliotecas equivocadas (hay distintas versiones de SQLite). Se ejecuta exclusivamente dentro de **VM Windows aislada**.
+
+Ejemplo en PowerShell desde la raíz del repositorio:
+
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\Prepare-AGRO-Simulator-Lab.ps1 -SourcesZip "C:\AGRO\AGRO_simuladores_historicos_fuentes_privados.zip" -DllZip "C:\AGRO\AGRO_simuladores_DLL_privadas.zip" -IconZip "C:\AGRO\AGRO_icono_original_MGL_privado.zip"
+~~~
+
+- Verifica SHA-256 de **255 archivos de código** y **7 DLL**.
+- Construye tres carpetas independientes: SimuladorVolante, ReceptorReproductor y BancoMGL.
+- Incluye chipicon.ico solo si se proporciona el ZIP privado y valida su hash.
+- Cambia rutas de HintPath y quita certificados de firma **solo en los proyectos copiados**, sin alterar VB.NET.
+- Registra PREPARACION.json y LEER_PRIMERO.txt.
+- **No compila por defecto**. Con el parámetro -Build intenta MSBuild para los tres proyectos, generando un AGRO_build.log por proyecto. No ejecuta EXE.
+
+**Estado:** script escrito y revisado estáticamente, **no probado en una VM Windows real**. Hacer snapshot antes de ejecutarlo y no instalar dependencias desde fuentes desconocidas. No redistribuir las DLL de los ZIP privados.
+
+## Banco offline de protocolo para preparar la integración
+
+Mientras se reconstruye Visual Studio, tools/simulacion-offline incorpora:
+- NMEA sintético de recta, curva y parada.
+- Inspector pasivo CAN ASCII (LAWICEL).
+- Inspector de telemetría L…Z/F de **90 cuerpos y 8 módulos**.
+- Reconstrucción de mensajes fragmentados en memoria (sin puertos).
+- **23 pruebas Node.js aprobadas localmente**, que comprueban sintaxis y manejo de errores, no algoritmos agronómicos ni firmware.
+
+Leer docs/simuladores/PROTOCOLO_TELEMETRIA_AGRO.md antes de comparar mensajes reales. Ningún puente COM, hardware, motor ni piloto se ha utilizado.
