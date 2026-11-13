@@ -8,7 +8,7 @@ else{
  const path=resolve(input);
  const info=await stat(path);
  if(info.size>10_000_000)throw new Error('Archivo supera el limite de 10 MB');
- const raw=await readFile(path,'ascii');
+ const raw=await readFile(path,'utf8');
  const lines=raw.split('\n').filter(Boolean);
  let ok=0,bad=0,legacy=0,full=0;
  const errors=[];
