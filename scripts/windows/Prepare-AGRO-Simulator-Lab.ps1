@@ -24,6 +24,7 @@ New-Item -ItemType Directory -Path $LabPath -Force | Out-Null
 $import=Join-Path $LabPath "_import_staging"
 $sourceRoot=Join-Path $import "sources\historicos"
 $dllRoot=Join-Path $import "dlls\binarios"
+New-Item -ItemType Directory -Path $import -Force | Out-Null
 Expand-Archive -LiteralPath $SourcesZip -DestinationPath (Join-Path $import "sources")
 Expand-Archive -LiteralPath $DllZip -DestinationPath (Join-Path $import "dlls")
 if($IconZip){Expand-Archive -LiteralPath $IconZip -DestinationPath (Join-Path $import "icon")}
