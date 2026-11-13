@@ -29,3 +29,20 @@ La extracción de bytes y el tamaño se verificaron desde el RAR y los siete arc
 ## Límites
 
 No se incluyen drivers FTDI, firmware, CANUSB de terceros, PFX, datos reales de clientes, EXE ni bases SQLite del historial. Ninguna comprobación actual garantiza compatibilidad binaria o funcional.
+
+
+## Descubrimiento del proyecto MGL (icono y framework)
+
+Los tres proyectos prioritarios para la primera etapa son **VB.NET para .NET Framework 4.0 y plataforma x86** (independientemente del ejecutable principal VRT III, que apunta a .NET 4.5.1):
+
+| Proyecto | Framework | Plataforma | Firma histórica |
+|---|---|---|---|
+| simulador con volante / Codificar.vbproj | v4.0 | x86 | decodificar_TemporaryKey.pfx |
+| decodificar reproductor / decodificar.vbproj | v4.0 | x86 | decodificar_TemporaryKey.pfx |
+| MGL - nuevo / MGL.vbproj | v4.0 | x86 | MGL_TemporaryKey.pfx |
+
+**Los PFX están excluidos intencionalmente**; al compilar una copia de laboratorio hay que desactivar firma de manifiestos y eliminar las referencias a esos certificados únicamente en la copia, sin alterar el proyecto histórico.
+
+Además, **MGL - nuevo** referencia el recurso chipicon.ico, hallado completo en su directorio original de AGRO.rar (5.430 bytes; SHA-256 1a5e5ecb0fc2f632d46399de281768cd69e16de2527598132bb10a1436128345). Está conservado en un ZIP privado independiente, no en el lote de 255 archivos textuales. Debe copiarse a la raíz del proyecto MGL antes de compilarlo.
+
+Todos los ensamblados aquí nombrados aparecieron en carpetas de ejecución históricas, y se extrajeron sin ejecutarlos. Ninguna DLL se incorporó a GitHub.
