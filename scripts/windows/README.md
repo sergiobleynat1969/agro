@@ -4,6 +4,16 @@ Objetivo: **compilar el programa original sin reescribirlo**. Procedimiento manu
 
 ## 1. Entorno
 
+**Importante: usar Visual Studio 2019 o anterior, NO Visual Studio 2022/2026 para este proyecto sin migrar.** Microsoft informa que VS 2022 y posteriores no compilan directamente proyectos que apunten a .NET Framework 4.0–4.5.1. Para AGRO (TargetFrameworkVersion v4.5.1), instalar Visual Studio 2019 con la carga **Desarrollo de escritorio de .NET**, más el **.NET Framework 4.5.1 Developer Pack** y MSBuild. El Developer Pack contiene las referencias de compilación; no confundirlo con el runtime .NET 4.8 que puede tener Windows 10.
+
+- Guía Microsoft: https://learn.microsoft.com/en-us/dotnet/framework/install/versions-and-dependencies
+- Developer Pack oficial: https://dotnet.microsoft.com/en-us/download/dotnet-framework/net451
+- Windows 10 terminó su soporte general el 14/10/2025; reservarlo para VM de laboratorio con red restringida.
+
+**La VM debería tener un snapshot tras instalar herramientas antes de ejecutar scripts o abrir proyectos históricos.** Si hace falta Internet para instalar herramientas, habilitarlo temporalmente y aislar la VM antes de trabajar con binarios históricos.
+
+
+
 Trabajar únicamente en una **VM Windows aislada**, sin equipos CAN, sensores, motores, GNSS físico o sembradoras conectadas. Preparar Visual Studio/MSBuild que soporte VB.NET y el paquete de referencia **.NET Framework 4.5.1**, plataforma **x86**.
 
 La rama que contiene los fuentes del PR #5 más recursos del PR #9 es:
