@@ -36,3 +36,28 @@ Puede decodificar la **estructura**, pero **NO** el significado de los bytes de 
 Los proyectos VB.NET originales están inventariados en `docs/simuladores/INVENTARIO_HISTORICO.md`. Las fuentes exactas y DLL separadas se entregan al autor en ZIP **privados**, no incluidos en GitHub. La rama contiene un script para verificar e importar en forma local los 255 archivos de código originales a `simuladores/historicos/`.
 
 **Pendiente:** compilar los originales en VM Windows, configurar COM virtuales sin interfaces físicas, y comprobar compatibilidad y telemetría. No se ha efectuado esta integración.
+
+
+## Inspector de mensajes AGRO de 90 cuerpos y 8 módulos
+
+Se recuperó estáticamente el **formato de telemetría L…Z/F** al comparar el código original del simulador con volante y el receptor reproductor. Esta sección NO habla del formato CAN ASCII SLCAN de la sección anterior: son capas distintas.
+
+- **Versión histórica solo cuerpos:** 90 cuerpos × 14 hex = 1260, más delimitadores L y Z = 1262 caracteres.
+- **Versión completa:** 90 cuerpos × 14 hex + 8 módulos × 45 hex = 1620, más L y Z = 1622; el emisor agrega CRLF.
+- El receptor completo exige 1623 caracteres después de leer una línea: el CR residual explicaría la diferencia de uno. El comportamiento exacto se verificará con COM virtuales.
+- Otra rutina original emite L…F sin CRLF.
+
+### Generar trazas sintéticas (no operativas)
+
+~~~bash
+npm run fixtures:telemetry
+npm run inspect:telemetry -- fixtures/marcha.txt
+npm run inspect:telemetry -- fixtures/sin_modulos.txt
+npm test
+~~~
+
+Genera tres archivos ficticios: marcha, parada y solo cuerpos, veinte tramas por escenario. Los valores por cuerpo/módulo se crean con constantes de prueba, **no con la dinámica real de la sembradora ni con su firmware**. El inspector valida las longitudes y separa campos sin decidir dosis, cortes ni acciones. Ante un texto corrupto informa línea y error.
+
+**Validación local realizada el 13/11/2026:** 18 pruebas en total (8 anteriores GPS/CAN + 10 nuevas de telemetría) aprobadas con Node.js 22.16.0; 20 tramas de marcha y 20 solo-cuerpos generadas y reconocidas (sin hardware). Ver explicación y referencias exactas al código histórico en [protocolo de telemetría](../../docs/simuladores/PROTOCOLO_TELEMETRIA_AGRO.md).
+
+**No se implementó puente COM ni conexión a la máquina.** No publicar el inspector como reemplazo o simulador certificado del protocolo de campo.
