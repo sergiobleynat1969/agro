@@ -39,3 +39,16 @@ La referencia del proyecto declara processorArchitecture=AMD64 para SQLite. **No
 - No hay autorización para redistribuir las bibliotecas externas públicamente.
 
 **Las DLL no se suben al repositorio ni a GitHub Releases.** El paquete es para laboratorio privado del desarrollador.
+
+
+## Dependencia nativa descubierta
+
+El análisis de la **tabla de importaciones PE** de System.Data.SQLite.dll recuperado confirmó:
+- KERNEL32.dll
+- ADVAPI32.dll
+- **MSVCR100.dll** (runtime de Microsoft Visual C++ 2010)
+- mscoree.dll
+
+**MSVCR100.dll no estaba en el archivo maestro AGRO.rar**. En la VM Windows x86 o de 64 bits con proceso x86 se deberá instalar legalmente el redistribuible correspondiente **de 32 bits**, o verificar su presencia previa. No colocar una copia de origen desconocido dentro del repositorio. Esto puede afectar la ejecución/carga de SQLite aunque el build llegue a completarse.
+
+Las otras once DLL, en sus tablas PE de importaciones directas, solo declaran mscoree.dll; esto no descarta dependencias dinámicas o administradas adicionales.
