@@ -1,0 +1,24 @@
+# Evitar material sensible y binarios no auditados
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.s3db
+*.s3db-wal
+*.s3db-shm
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.msi
+*.rar
+*.7z
+*.zip
+*.suo
+*.user
