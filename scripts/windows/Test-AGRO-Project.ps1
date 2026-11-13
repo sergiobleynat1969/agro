@@ -115,6 +115,26 @@ foreach ($node in @($projectXml.SelectNodes("//*[local-name()='Reference']"))) {
     }
 }
 
+# El SQLite historico importa MSVCR100.dll (VC++ 2010), que no esta en AGRO.rar.
+# Para un proceso x86 en Windows 64-bit debe estar en SysWOW64, no basta System32.
+$windowsDir=[Environment]::GetFolderPath("Windows")
+$nativeFolder=if ([Environment]::Is64BitOperatingSystem) { "SysWOW64" } else { "System32" }
+$nativePath=Join-Path $windowsDir ($nativeFolder+"\MSVCR100.dll")
+$nativePresent=Test-Path -LiteralPath $nativePath -PathType Leaf
+$nativeArch=if ($nativePresent) { Get-PeMachine $nativePath } else { "missing" }
+$nativeRuntime=[pscustomobject]@{
+    required_by="System.Data.SQLite.dll"
+    file="MSVCR100.dll"
+    expected_location=$nativePath
+    exists=[bool]$nativePresent
+    pe_machine=$nativeArch
+}
+if (-not $nativePresent) {
+    $warnings += "Falta runtime nativo x86 MSVCR100.dll para la DLL historica System.Data.SQLite"
+} elseif ($nativeArch -eq "AMD64") {
+    $warnings += "MSVCR100.dll en ruta de runtime x86 tiene cabecera AMD64; revisar instalacion"
+}
+
 $report = [ordered]@{
     generated_at = (Get-Date).ToString("o")
     project_path = $projectRoot
@@ -126,6 +146,7 @@ $report = [ordered]@{
     intentionally_excluded_certificates = @($certificates | Sort-Object -Unique)
     references = @($references)
     missing_references = @($missingDlls | Sort-Object -Unique)
+    native_runtime = $nativeRuntime
     warnings = @($warnings | Sort-Object -Unique)
     caveat = "Auditoria estatica; no demuestra compilacion ni seguridad operativa. I386 puede ser AnyCPU en bibliotecas .NET."
 }
