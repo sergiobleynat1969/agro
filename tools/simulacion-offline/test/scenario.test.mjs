@@ -74,3 +74,12 @@ test('valida límites de escenarios y fallos', () => {
   assert.throws(()=>createScenario({samples:10,gapAt:[2,2]}),RangeError);
   assert.throws(()=>replayScenario(createScenario(),{chunkSize:0}),RangeError);
 });
+
+
+test('la falta de una trama se informa como anomalía aunque el resto sea válido', () => {
+ const s=createScenario({samples:10,gpsDropAt:[3],telemetryDropAt:[4]});
+ const report=replayScenario(s);
+ assert.equal(report.telemetry.recovered,9);
+ assert.equal(report.telemetry.invalid,0);
+ assert.equal(report.status,'anomalies-detected');
+});
