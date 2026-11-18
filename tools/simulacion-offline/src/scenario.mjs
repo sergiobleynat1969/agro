@@ -93,7 +93,7 @@ export function replayScenario(scenario, { chunkSize = 17 } = {}) {
       incompleteChars:terminal.incompleteBytes, variants:variantCounts,
       minActiveSlots:rows.length ? Math.min(...rows.map(r => r.activeSlots)) : null,
       maxActiveSlots:rows.length ? Math.max(...rows.map(r => r.activeSlots)) : null },
-    status: gpsInvalid || terminal.stats.invalid || terminal.incompleteBytes ? 'anomalies-detected' : 'structurally-valid',
+    status: gpsInvalid || gpsMissing || telemetryMissing || terminal.stats.invalid || terminal.incompleteBytes ? 'anomalies-detected' : 'structurally-valid',
     caveat: 'Fictional lab data, protocol framing only; not a model of motor control, field accuracy or actual firmware.'
   };
 }
