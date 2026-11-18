@@ -33,3 +33,24 @@ test('limites de memoria impiden fragmentos masivos',()=>{
  assert.throws(()=>reader.feed('X'.repeat(65537)),RangeError);
  assert.throws(()=>new AgroAsciiStream({maxBuffer:100}),RangeError);
 });
+
+
+test('resincroniza inmediatamente tras un mensaje truncado antes del siguiente L',()=>{
+ const reader=new AgroAsciiStream();
+ const valid=syntheticAgroFrame();
+ const recovered=reader.feed(valid.slice(0,300)+valid);
+ assert.equal(recovered.length,1);
+ assert.equal(reader.stats.invalid,1);
+ assert.equal(reader.stats.discardedBytes,300);
+ assert.equal(reader.finish().incompleteBytes,0);
+});
+
+test('resincroniza ante fragmentos sucesivos si hay una nueva L',()=>{
+ const reader=new AgroAsciiStream();const valid=syntheticAgroFrame();
+ assert.equal(reader.feed(valid.slice(0,900)).length,0);
+ assert.equal(reader.feed(valid.slice(0,23)).length,0);
+ const got=reader.feed(valid.slice(23));
+ assert.equal(got.length,1);
+ assert.equal(reader.stats.invalid,1);
+ assert.equal(reader.stats.discardedBytes,900);
+});
