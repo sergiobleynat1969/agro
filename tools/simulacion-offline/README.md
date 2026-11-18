@@ -70,3 +70,21 @@ También está disponible src/telemetry-stream.mjs. La clase AgroAsciiStream rec
 Cinco pruebas adicionales cubren fragmentación, concatenación de formatos, errores, mensajes incompletos y límite de memoria. **Suite conjunta: 23/23 pruebas aprobadas localmente el 13/11/2026** con Node.js 22.16.0.
 
 Las funciones solo validan forma y valores crudos. Se necesitarán capturas obtenidas exclusivamente en COM virtuales para comprobar la compatibilidad con el VB.NET original.
+
+
+## Versión 0.3 — escenario integrado de 40 cuerpos ficticios
+
+El nuevo módulo **src/scenario.mjs** crea series sincronizadas (ticks a 5 Hz) de GPS GPRMC sintético y tramas L…Z ficticias. Cada mensaje conserva la estructura de 90 slots y 8 módulos observada en el archivo histórico, pero solo **40 slots artificiales** tienen contadores distintos de cero; el modelo de la sembradora real no se ejecuta.
+
+~~~bash
+npm run scenario:straight
+npm run scenario:curve
+npm run scenario:stop
+npm run scenario:lossy
+node src/run-scenario.mjs curve 60 gap
+npm test
+~~~
+
+Los escenarios **lossy** inyectan pérdidas y un carácter corrupto; **gap** provoca 4 contadores ficticios en cero. Se mejoró la resincronización de tramas incompletas en telemetry-stream.mjs. El resumen se imprime como JSON, sin COM, CAN, hardware ni red.
+
+**Validación local 18/11/2026 (Node 22): 33/33 pruebas aprobadas.** Ver docs/simuladores/ENSAYOS_OFFLINE_2026-11-18.md. No equivale a haber probado el firmware ni haber compilado los simuladores históricos en Windows.
