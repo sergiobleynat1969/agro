@@ -39,6 +39,18 @@ export class AgroAsciiStream {
         try { parsed=inspectAgroFrame(this.buffer.slice(0,FULL));size=FULL; }
         catch { /* Trama corrupta; resincronizar. */ }
       }
+      // El payload hex no admite la letra L. Una segunda L significa que
+      // el mensaje anterior fue truncado/corrupto y debe resincronizarse
+      // sin esperar hasta completar la longitud máxima.
+      if(!parsed){
+        const nextStart=this.buffer.indexOf('L',1);
+        if(nextStart>0){
+          this.stats.invalid++;
+          this.stats.discardedBytes+=nextStart;
+          this.buffer=this.buffer.slice(nextStart);
+          continue;
+        }
+      }
       if(parsed){
         result.push(parsed);
         this.stats.frames++;
