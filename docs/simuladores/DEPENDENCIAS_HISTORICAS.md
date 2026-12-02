@@ -1,6 +1,6 @@
 # Dependencias originales para simular AGRO
 
-**Verificación estática del 13/11/2026.** Extraje desde `AGRO.rar` siete archivos DLL específicos del ecosistema de simulación, conservando cada procedencia en **paquete privado** fuera de GitHub.
+**Verificación estática original: 13/11/2026. Actualización editorial: 02/12/2026.** Este documento trata las DLL de los **simuladores VB.NET originales**, no las 12 DLL de la aplicación principal VRT III. **Los 18 proyectos originales y sus siete DLL aquí inventariadas siguen fuera de GitHub.** Véase [estado actual](../ESTADO_ACTUAL.md). Extraje desde `AGRO.rar` siete archivos DLL específicos del ecosistema de simulación, conservando cada procedencia en **paquete privado** fuera de GitHub.
 
 | Familia | DLL del archivo histórico | SHA-256 (prefijo) |
 |---|---|---|
@@ -21,7 +21,7 @@ La extracción de bytes y el tamaño se verificaron desde el RAR y los siete arc
 ## Uso solo en laboratorio
 
 1. Instalar una **VM Windows aislada** con el Visual Studio histórico compatible.
-2. Importar los proyectos originales mediante `scripts/windows/Import-AGRO-Simuladores.ps1` desde el ZIP privado de fuentes.
+2. Importar los proyectos originales mediante [`scripts/windows/Import-AGRO-Simuladores.ps1`](../../scripts/windows/Import-AGRO-Simuladores.ps1) desde el ZIP privado de fuentes.
 3. Colocar cada DLL **solo en la copia del proyecto correspondiente**, nunca en GitHub ni en la carpeta de la aplicación de campo.
 4. Intentar compilar primero `simulador con volante`, después `decodificar reproductor` y finalmente `MGL - nuevo`.
 5. Registrar versiones, arquitectura, archivos ausentes y errores de compilación sin acceder a GPS/volantes/puertos físicos.

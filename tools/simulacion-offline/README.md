@@ -1,4 +1,6 @@
-# AGRO: generador offline de entradas NMEA
+# AGRO: banco de simulación offline — versión 0.4
+
+**Integrado en main (PR #10 fusionado).** A fecha 02/12/2026, el paquete v0.4 pasó **55 de 55 pruebas** ejecutadas nuevamente con Node.js 22. Las herramientas nuevas solo procesan datos ficticios y archivos; **no** reproducen el firmware histórico, el modelo de control ni la cinemática exacta. Véase [estado del proyecto](../../docs/ESTADO_ACTUAL.md).
 
 Este generador NO reemplaza el simulador VB.NET ni sus algoritmos. Produce exclusivamente entradas ficticias repetibles. No abre puertos ni sockets.
 
@@ -19,7 +21,7 @@ Basado en el simulador con volante y receptor históricos, sin transmitir a disp
   npm run inspect:telemetry -- fixtures/marcha.txt
   npm test
 
-Contiene además src/telemetry-stream.mjs para reconstruir mensajes fragmentados de capturas ASCII offline. NO emula el firmware y NO ejecuta la computadora agrícola. Esta versión logró 23 pruebas Node.js locales sobre escenarios sintéticos.
+Contiene además src/telemetry-stream.mjs para reconstruir mensajes fragmentados de capturas ASCII offline. NO emula el firmware y NO ejecuta la computadora agrícola. **En la etapa inicial** se habían aprobado 23 pruebas; la suite actual de la versión 0.4 contiene **55/55 aprobadas**.
 
 El script scripts/windows/Prepare-AGRO-Simulator-Lab.ps1 prepara en VM Windows tres proyectos históricos desde los tres ZIP privados, verifica hashes y no los ejecuta. Este script NO fue probado todavía en Windows.
 
@@ -78,4 +80,4 @@ aislamiento y validación adicional.
 
 **Validación local:** 55/55 pruebas con Node.js v22.16.0 en Linux, sin
 GitHub Actions. No se ha probado compilación de proyectos VB.NET en Windows.
-Consultar `docs/simuladores/SESIONES_Y_CINTAS_OFFLINE_2026-11-18.md`.
+Consultar el informe real [AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md](../../docs/simuladores/AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).

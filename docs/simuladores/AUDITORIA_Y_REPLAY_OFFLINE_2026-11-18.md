@@ -1,6 +1,6 @@
 # AGRO — auditoría de sesión y cintas de reproducción (v0.4)
 
-**Fecha:** 18/11/2026. **Tipo de evidencia:** ejecución local de herramientas nuevas Node.js y lectura estática de fuentes históricos de AGRO.rar. No es una prueba con máquina, firmware, puerto COM real ni un build de VB.NET.
+**Fecha del informe:** 18/11/2026. **Estado de integración a 02/12/2026:** este trabajo forma parte de `main` (PR #10 fusionado). Se ejecutó nuevamente `npm test` desde el paquete de v0.4 con Node.js 22: **55/55 pruebas aprobadas**. **Tipo de evidencia:** ejecución local de herramientas nuevas Node.js y lectura estática de fuentes históricos de AGRO.rar. No es una prueba con máquina, firmware, puerto COM real ni un build de VB.NET.
 
 ## Qué avanzó
 
@@ -84,4 +84,4 @@ El directorio de salida debe **no existir**. Las funciones están disponibles ta
 6. Registrar resultados separados: apertura de UI, envío GPS, recepción de mensaje, checksum, conteo y pérdidas, con muestras sintéticas exclusivamente.
 7. Mantener snapshot, sin puertos USB/serie físicos, GPS real ni control de sembradora.
 
-**No fusionar ni publicar DLL y firmware; no usar GitHub Actions.** El PR permanece draft y el repositorio privado hasta validar.
+**Estado de publicación:** el PR #10 fue **fusionado en main y cerrado**. El repositorio **sigue privado** según GitHub al 02/12/2026, pese a que la decisión de abrirlo ya fue tomada; la visibilidad requiere operación administrativa. Continúa prohibido publicar DLL/firmware ajenos sin autorización o ejecutar el sistema en maquinaria. No se utiliza GitHub Actions.

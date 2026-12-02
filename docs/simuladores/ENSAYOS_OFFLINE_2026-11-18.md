@@ -1,6 +1,6 @@
 # Banco de escenarios integrado AGRO — GPS y telemetría, versión 0.3
 
-**Revisión: 18/11/2026. Estado: ensayos offline en Node.js; NO integración con software VB.NET ni dispositivos.**
+**Informe histórico de versión 0.3:** ensayos offline realizados el 18/11/2026. **Estado actual:** el trabajo se integró en main y evolucionó a versión 0.4 con auditoría de sesiones y **55/55 pruebas verificadas nuevamente el 02/12/2026**. Este informe conserva los resultados propios de la versión 0.3 (33 pruebas). No hay integración con VB.NET o dispositivos. [Estado actual](../ESTADO_ACTUAL.md).
 
 ## Objetivo
 
@@ -19,7 +19,7 @@ No reimplementa la cinemática original, dosificación, lógica individual de co
 
 ## Ejecución manual, sin GitHub Actions
 
-Desde la rama feat/recuperacion-simuladores-historicos:
+Desde la rama `main` del repositorio:
 
 ~~~bash
 cd tools/simulacion-offline
@@ -65,4 +65,4 @@ La API pura createScenario admite configurar ticks de pérdida, corrupción y an
 4. No se abrió un puerto COM ni hubo comunicación entre procesos históricos.
 5. Próximo hito: compilar en VM Windows el simulador con volante y receptor históricos, inspeccionar la configuración real de NewLine/puertos y comparar sus salidas contra estas pruebas, siempre sin hardware.
 
-Referencias de código: docs/simuladores/PROTOCOLO_TELEMETRIA_AGRO.md y tools/simulacion-offline/src/scenario.mjs.
+Referencias: [protocolo de telemetría](PROTOCOLO_TELEMETRIA_AGRO.md), [banco offline](../../tools/simulacion-offline/README.md) y [auditoría v0.4](AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).

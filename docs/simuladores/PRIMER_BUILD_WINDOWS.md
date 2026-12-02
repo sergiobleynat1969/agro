@@ -1,4 +1,6 @@
-# Primer build manual de los simuladores AGRO
+# Primer build manual de los simuladores VB.NET históricos AGRO
+
+**Estado al 02/12/2026:** los 18 proyectos originales siguen en ZIP privado; el banco Node.js NUEVO sí está en main con 55/55 pruebas locales verificadas. **Este script y estos proyectos no fueron compilados ni probados en Windows**. [Estado actual del repositorio](../ESTADO_ACTUAL.md).
 
 **No ejecutar en maquinaria ni en una notebook que esté conectada a adaptadores CAN, GPS o controladores.** Usar VM Windows aislada y snapshot.
 
@@ -8,7 +10,7 @@ Las soluciones históricas de los tres proyectos prioritarios declaran **Visual 
 
 ### Primera secuencia, sin ejecutar los programas
 
-1. Obtener los tres ZIP privados del archivo de rescate: **fuentes**, **DLL de simuladores** e **ícono MGL**, más el repositorio AGRO (este PR).
+1. Obtener los tres ZIP privados del archivo de rescate: **fuentes**, **DLL de simuladores** e **ícono MGL**, más el repositorio AGRO (`main`, con PR #10 ya fusionado).
 2. Hacer snapshot de la VM con Visual Studio/.NET 4.0 y targeting pack compatibles.
 3. Expandir los ZIP en C:\AGRO\originales y copiar los proyectos que se van a compilar a C:\AGRO\laboratorio. **No editar directamente los archivos originales ni el RAR**.
 4. Copiar las DLL **de cada versión**, no reemplazarlas con las de otros proyectos.
@@ -44,7 +46,7 @@ Los primeros ensayos funcionales serán **por COM virtuales dentro de la VM**, c
 
 ## Preparación automatizada pero local (sin ejecutar los simuladores)
 
-Se agregó **scripts/windows/Prepare-AGRO-Simulator-Lab.ps1** en el PR #10. Evita copiar a mano las bibliotecas equivocadas (hay distintas versiones de SQLite). Se ejecuta exclusivamente dentro de **VM Windows aislada**.
+Se agregó **scripts/windows/Prepare-AGRO-Simulator-Lab.ps1** en `main` (incorporado por PR #10). Evita copiar a mano las bibliotecas equivocadas (hay distintas versiones de SQLite). Se ejecuta exclusivamente dentro de **VM Windows aislada**.
 
 Ejemplo en PowerShell desde la raíz del repositorio:
 
@@ -68,6 +70,6 @@ Mientras se reconstruye Visual Studio, tools/simulacion-offline incorpora:
 - Inspector pasivo CAN ASCII (LAWICEL).
 - Inspector de telemetría L…Z/F de **90 cuerpos y 8 módulos**.
 - Reconstrucción de mensajes fragmentados en memoria (sin puertos).
-- **23 pruebas Node.js aprobadas localmente**, que comprueban sintaxis y manejo de errores, no algoritmos agronómicos ni firmware.
+- **55 pruebas Node.js aprobadas nuevamente el 02/12/2026**, que comprueban sintaxis y manejo de errores, no algoritmos agronómicos ni firmware.
 
 Leer docs/simuladores/PROTOCOLO_TELEMETRIA_AGRO.md antes de comparar mensajes reales. Ningún puente COM, hardware, motor ni piloto se ha utilizado.

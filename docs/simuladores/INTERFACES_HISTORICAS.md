@@ -1,4 +1,6 @@
-# Interfaces de simulación: observaciones verificadas
+# Interfaces históricas de simulación: observaciones estáticas
+
+**Fuentes de los simuladores VB.NET originales:** conservadas en paquete privado externo al repositorio; este documento relata lo observado en ellas. **Banco nuevo de comprobación offline:** [tools/simulacion-offline](../../tools/simulacion-offline/README.md), integrado en main con 55/55 pruebas locales. [Estado actual](../ESTADO_ACTUAL.md).
 
 La finalidad de este documento es diferenciar formatos observados del protocolo completo, que todavía requiere lectura exhaustiva y pruebas.
 
@@ -31,4 +33,4 @@ La nueva herramienta de entrada de pruebas crea NMEA válidos con fecha fija fic
 - En emisor USB algunos comandos equivalentes aparecen comentados y utiliza otro formato de escritura. **No unir esas variantes sin verificar**.
 - Evitar conectar estos generadores a un CANUSB o una ECU. Primero producir y analizar solo archivos de texto sintéticos.
 
-**Resultado actual:** observaciones estáticas del código, no especificación estable del firmware.
+**Resultado de esta fuente histórica:** observaciones estáticas, no especificación estable del firmware. No hay pruebas por COM virtuales ni hardware real.

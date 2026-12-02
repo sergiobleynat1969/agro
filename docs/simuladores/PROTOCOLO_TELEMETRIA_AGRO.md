@@ -1,6 +1,6 @@
 # Recuperación de estructura de telemetría L…Z y L…F
 
-**Revisión estática: 13/11/2026.** Basada en los VB.NET originales del ZIP privado procedente de AGRO.rar. Esta estructura **no demuestra** que la máquina operativa en 2026 emplee exactamente la misma variante.
+**Reconstrucción estática inicial: 13/11/2026. Estado documental: 02/12/2026.** El inspector y sus pruebas ya forman parte de `main` (PR #10 fusionado). El banco nuevo alcanzó **55/55 pruebas locales**; los **10 casos** de `telemetry.test.mjs` son un subconjunto y no representan la suite completa. Basada en los VB.NET originales del ZIP privado procedente de AGRO.rar. Esta estructura **no demuestra** que la máquina operativa en 2026 emplee exactamente la misma variante.
 
 ## Fuentes contrastadas
 
@@ -47,7 +47,7 @@ Los 1620 caracteres son **hexadecimal en texto serie**, no 1620 bytes de carga C
 
 ## Herramientas nuevas y límites
 
-La carpeta tools/simulacion-offline/src/ contiene telemetry.mjs (inspector y generador sintético), generate-telemetry.mjs (marcha, parada, variante antigua) e inspect-telemetry.mjs (resumen de un archivo ASCII local). Hay diez pruebas en test/telemetry.test.mjs.
+La carpeta tools/simulacion-offline/src/ contiene telemetry.mjs (inspector y generador sintético), generate-telemetry.mjs (marcha, parada, variante antigua) e inspect-telemetry.mjs (resumen de un archivo ASCII local). Hay **diez pruebas específicas** en test/telemetry.test.mjs, además de pruebas de flujo, sesión, GPS y exportación. [Informe v0.4](AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).
 
 **No abren COM, USB, CAN ni redes. No son el firmware ni sustituyen al modelo agronómico original.**
 

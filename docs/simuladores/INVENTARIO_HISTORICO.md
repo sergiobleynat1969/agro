@@ -1,10 +1,10 @@
 # Recuperación de simuladores y emuladores históricos AGRO
 
-**Auditoría estática del 13/11/2026.** Origen exclusivo: AGRO.rar aportado por el autor. **No se han ejecutado los proyectos históricos ni sus EXE.**
+**Auditoría estática del 13/11/2026; estado de GitHub actualizado el 02/12/2026.** Origen exclusivo: AGRO.rar aportado por el autor. **No se han ejecutado los proyectos históricos ni sus EXE.**
 
 ## Hallazgo documentado
 
-Se extrajeron **255 archivos textuales originales** (3.515.816 bytes), con **18 proyectos VB.NET**: ninguno presenta referencias Compile ausentes dentro de su respectivo árbol restaurado. El ZIP privado conserva rutas originales y el inventario SHA-256 de cada archivo. **No fue subido a GitHub el código histórico aún:** los archivos fuente se ofrecen al autor en ZIP privado hasta revisar rutas antiguas, secretos y derechos de terceros.
+Se extrajeron **255 archivos textuales originales** (3.515.816 bytes), con **18 proyectos VB.NET**: ninguno presenta referencias Compile ausentes dentro de su respectivo árbol restaurado. El ZIP privado conserva rutas originales y el inventario SHA-256 de cada archivo. **Esos 255 archivos de los simuladores históricos todavía no están en main:** los archivos fuente se ofrecen al autor en ZIP privado hasta revisar rutas antiguas, secretos y derechos de terceros.
 
 | Familia en AGRO.rar | Proyectos | Evidencia funcional del código |
 |---|---:|---|
@@ -30,7 +30,7 @@ Fuera de este lote quedaron **CANUSB** (ejemplo y bibliotecas FTDI) y **lawicel*
 - Receptor/lector/reproductor usan **SciCom.GPSToolKit**, SQLite.Designer y System.Data.SQLite; versiones históricas requieren auditoría de licencia y compilación real.
 - Algunas utilidades tienen marcadores antiguos vacíos (por ejemplo ApplicationEvents.vb de 3 bytes); conservar tal cual y no interpretarlos como algoritmos completos.
 - No confundir **mensajes serie del simulador** con comandos compatibles con un controlador CAN real. Son varias capas/protocolos diferentes que deben documentarse antes de emularse.
-- El código histórico puede contener puertos, rutas personales y parámetros de épocas distintas. Mantener privado hasta inspección y saneamiento de configuración; preservar por separado el original con hash.
+- El código histórico puede contener puertos, rutas personales y parámetros de épocas distintas. Mantener **esos proyectos históricos adicionales** en custodia privada hasta inspección y saneamiento de configuración; preservar por separado el original con hash.
 - No se comprobó que estas versiones coincidan exactamente con la tablet operativa de 2026.
 
 ## GPS histórico: evidencia de fuente
@@ -50,7 +50,9 @@ Las rutinas emplean Vincenty en su simulación histórica. **Ese algoritmo origi
 
 ## Estado y limitaciones
 
-**Comprobado:** lectura íntegra de 255 fuentes, existencia de 18 vbproj con sus Compile, comparación de 5 bancos MGL y preparación de fixtures NMEA con cinco pruebas Node aprobadas.
+**No confundir:** el programa principal VRT III **sí tiene sus 32 archivos VB.NET en GitHub**, mientras que este documento describe los **18 proyectos de simuladores históricos** preservados en ZIP privado. El [banco NUEVO de simulación](../../tools/simulacion-offline/README.md) es código separado e incorporado a main. Véase [estado actual](../ESTADO_ACTUAL.md).
+
+**Comprobado:** lectura íntegra de 255 fuentes, existencia de 18 vbproj con sus Compile, comparación de 5 bancos MGL y preparación de los primeros fixtures NMEA. **La suite nueva completa de Node.js, integrada a main en el PR #10, tiene 55/55 pruebas verificadas de nuevo el 02/12/2026**.
 
 **No comprobado:** compilación histórica, funcionamiento GUI/joystick, compatibilidad de DLL, simulador CAN operativo ni conexión entre procesos.
 
