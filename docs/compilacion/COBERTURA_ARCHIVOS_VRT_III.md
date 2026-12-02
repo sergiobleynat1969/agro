@@ -1,6 +1,6 @@
 # AGRO VRT III — cierre de cobertura estática del proyecto
 
-**Verificado el 13 de noviembre de 2026**, sin ejecutar programa o compilador. Método: analizar los elementos Include de computadora.vbproj y contrastarlos con los ZIP preservados de los PR #5 (fuentes) y #9 (recursos).
+**Auditado originalmente el 13 de noviembre de 2026 y verificada su presencia nuevamente en `main` el 2 de diciembre de 2026**, sin ejecutar programa o compilador. Método: analizar los elementos Include de computadora.vbproj y contrastarlos con los ZIP preservados de los PR #5 (fuentes) y #9 (recursos).
 
 | Declaración en vbproj | Total | Presentes | Faltantes |
 |---|---:|---:|---:|
@@ -9,9 +9,11 @@
 | Content (ícono y texturas) | 21 | 21 | 0 |
 | None (configuración y archivos de proyecto) | 6 | 4 | 2 certificados PFX intencionalmente excluidos |
 
-**Conclusión limitada:** en la rama del PR #9, que incluye los fuentes del PR #5, **no falta ningún archivo VB.NET declarado para compilación ni ningún recurso de contenido declarado en el proyecto**. Esto es mucho mejor que el estado de los primeros RAR con módulos rellenos de ceros.
+**Conclusión limitada:** en la rama `main`, tras la integración de los PR #5 y #9, **no falta ningún archivo VB.NET declarado para compilación ni ningún recurso de contenido declarado en el proyecto**. Esto es mucho mejor que el estado de los primeros RAR con módulos rellenos de ceros.
 
 El árbol archivado contiene **32 archivos VB.NET**: 31 son elementos Compile del vbproj; la copia histórica de Puntos.vb se preserva como fuente adicional, sin añadirla artificialmente al proyecto.
+
+**Importante:** las 12 DLL necesarias para la compilación fueron identificadas en AGRO.rar y preservadas *fuera de GitHub*; los dos PFX siguen excluidos. La cobertura de archivos no es una prueba de compilación. Véase [estado general](../ESTADO_ACTUAL.md).
 
 ## Obstáculos todavía relevantes
 

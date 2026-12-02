@@ -1,6 +1,6 @@
 # Hoja de ruta de AGRO — preservación sin reescritura
 
-**Actualizada a diciembre de 2026.** Esta hoja muestra el estado de `main` tras integrar los PR #1, #5, #8, #9 y #10. Un paso pendiente de **compilación/ensayo** no significa que falte el **código fuente**.
+**Actualizada a diciembre de 2026.** Consultar siempre el [estado real de `main`](ESTADO_ACTUAL.md) antes de interpretar una casilla pendiente. Esta hoja muestra el estado de `main` tras integrar los PR #1, #5, #8, #9 y #10. Un paso pendiente de **compilación/ensayo** no significa que falte el **código fuente**.
 
 ## M0. Custodia e identificación
 

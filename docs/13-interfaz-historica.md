@@ -6,7 +6,7 @@ El autor del software original confirmó el 11 de noviembre de 2026 que **diseñ
 
 Este testimonio permite atribuir las gráficas originales de la aplicación a su creador. **No equivale a una revisión de licencias de DLL, bibliotecas, controladores, tipografías u otros materiales de terceros**, ni a autorización sobre diseños electrónicos o firmware realizados por colaboradores.
 
-Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por el autor del software sobre la tablet de una de las máquinas que **todavía funciona**, según su testimonio. Documentan una interfaz del desarrollo histórico de aproximadamente 2015–2018, pero **no fueron capturadas en 2015**. Llegaron en dos lotes de 20 y 4 imágenes. La variante exacta del ejecutable aún está pendiente de identificar. Sus versiones recortadas/sanitizadas, con nombres ficticios, están incorporadas en el [PR de la galería #8](https://github.com/sergiobleynat1969/agro/pull/8); los originales no se subirán sin editar.
+Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por el autor del software sobre la tablet de una de las máquinas que **todavía funciona**, según su testimonio. Documentan una interfaz del desarrollo histórico de aproximadamente 2015–2018, pero **no fueron capturadas en 2015**. Llegaron en dos lotes de 20 y 4 imágenes. La variante exacta del ejecutable aún está pendiente de identificar. Sus versiones recortadas/sanitizadas, con nombres ficticios, ya están incorporadas a [`main`](galeria/README.md) mediante el [PR #8 fusionado](https://github.com/sergiobleynat1969/agro/pull/8); los originales no se subirán sin editar.
 
 ## Elementos y pantallas identificados visualmente
 
@@ -30,7 +30,13 @@ Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por
 
 **Importante:** la presencia de botones en capturas demuestra que existían en la interfaz, **no por sí sola que cada función se probó en campo o con qué precisión**. Los parámetros visibles son ejemplos de configuración, no características certificadas.
 
-## Plan de conservación de los recursos originales
+## Estado de conservación de los recursos originales
+
+**Completado:** el PR #9 integró 32 imágenes de Textures, 71 de la carpeta histórica de ejecución y un ícono; sus hashes y versiones están [documentados](../software/computadora-vbnet/vrt-iii/RECUPERACION_RECURSOS_Y_LAB.md). El PR #8 fusionó las 24 fotografías editadas y tres montajes. Estas evidencias ya se encuentran en `main`.
+
+**Pendiente:** buscar si subsisten archivos editables Corel `.cdr` y Photoshop `.psd`, comparar otras variantes, acreditar derechos de elementos de terceros y verificar la versión exacta de la tablet. La galería no implica validación de funciones de campo.
+
+## Procedimiento histórico de conservación (ya parcialmente cumplido)
 
 1. Localizar los GIF/recursos referenciados por `Principal.resx`, `Principal.Designer.vb` y demás formularios.
 2. Buscar los diseños fuente `.cdr` de Corel y `.psd` de Photoshop si todavía existen; no inventar ni sustituir originales.

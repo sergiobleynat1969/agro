@@ -1,4 +1,6 @@
-# Inventario inicial de AGRO.rar
+# Inventario inicial de AGRO.rar (archivo maestro)
+
+**Estos conteos corresponden al RAR completo, no al repositorio GitHub.** En la rama `main` se recuperó la variante VRT III con 32 archivos VB.NET, proyecto/solución, formulario principal y 104 recursos gráficos. También se incorporó un banco Node.js NUEVO; las 18 aplicaciones VB.NET históricas de simulación siguen en copia privada. Véase [estado verificado](ESTADO_ACTUAL.md).
 
 | Hallazgo | Conteo inicial |
 |---|---:|

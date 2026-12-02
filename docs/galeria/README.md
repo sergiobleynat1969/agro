@@ -4,6 +4,8 @@
 
 El autor autorizó expresamente la publicación de estas fotografías **editadas** en el repositorio de recuperación. Este conjunto conserva imágenes fotográficas reales: recorte, reducción y sustitución visual de nombres históricos por ejemplos ficticios. **No se han usado láminas generadas por IA en esta galería.**
 
+**Estado en GitHub:** las 24 imágenes editadas y los 3 montajes ya están incorporados a `main` mediante el [PR #8 fusionado](https://github.com/sergiobleynat1969/agro/pull/8). Este material no son imágenes reconstruidas digitalmente; los originales sin editar están fuera de GitHub.
+
 ## Láminas de conjunto
 
 ### Operación y navegación

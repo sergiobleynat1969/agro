@@ -1,6 +1,6 @@
 # AGRO VRT III — dependencias históricas recuperadas
 
-**Auditoría estática: 13/11/2026. No se realizó un build de Windows ni se ejecutaron DLL.**
+**Auditoría de las DLL: 13/11/2026. Revisión documental: 02/12/2026.** Las 12 DLL se preservan en un paquete privado, **no están en GitHub**. No se ha efectuado un build ni una prueba de carga Windows con las DLL originales; véase [estado actual](../ESTADO_ACTUAL.md).
 
 ## Recuperación comprobada
 

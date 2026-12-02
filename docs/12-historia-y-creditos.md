@@ -8,6 +8,10 @@ En una exposición, integrantes del equipo recibieron comentarios verbales muy f
 
 El desarrollador del software confirmó el 11 de noviembre de 2026 que diseñó personalmente las gráficas en Corel, las convirtió a GIF y las editó en Photoshop. Autorizó utilizarlas en la recuperación y eventual liberación del proyecto. Se conservará la autoría y se priorizarán los recursos originales. Véase [interfaz histórica](13-interfaz-historica.md). Esto no supone derechos sobre todas las bibliotecas de terceros ni sobre los diseños electrónicos y firmware de colaboradores.
 
+## Material histórico recuperado y visible en main
+
+Están disponibles [los fuentes VRT III](../software/computadora-vbnet/vrt-iii/README.md), incluidas la aplicación principal y los gráficos originales, y la [galería de 24 fotografías editadas](galeria/README.md) tomadas en noviembre de 2026. Su incorporación al repositorio **no valida** los ensayos de campo ni atribuye autoría de firmware, PCB y bibliotecas de terceros. La lista definitiva de participantes y derechos continúa pendiente.
+
 ## Evidencias a recopilar
 - Fechas de versiones y ensayos, ubicación y condiciones de pruebas.
 - Fotografías, videos, diagramas y resultados de campo con permiso de difusión.
