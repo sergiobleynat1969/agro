@@ -1,5 +1,7 @@
 # Publicación, derechos y licencias de AGRO
 
+**Referencia del estado real de la rama main:** [ESTADO_ACTUAL.md](ESTADO_ACTUAL.md). Los PR de recuperación se fusionaron, pero **GitHub todavía muestra el repositorio privado** al 02/12/2026. La decisión de abrirlo está tomada y el cambio de visibilidad requiere operación administrativa independiente.
+
 ## Decisión editorial
 
 **Diciembre de 2026: se decidió publicar el material histórico propio ya recuperado sin esperar a que compile o esté completo.** La publicación documenta el estado real del proyecto, sus limitaciones, los algoritmos y las fuentes, sin presentarlo como producto agrícola operativo ni como sistema certificado.

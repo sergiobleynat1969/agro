@@ -1,6 +1,6 @@
 # Recuperación de recursos VRT III (auditoría estática)
 
-**Estado:** se restauraron recursos originales de AGRO.rar, sin retocarlos. Este documento no certifica que el ejecutable sea seguro ni que compile actualmente.
+**Estado a 02/12/2026:** los **104 recursos originales están efectivamente en main** (PR #9 fusionado), igual que `Principal.vb`, `Principal.Designer.vb` y el proyecto Visual Studio. Se restauraron recursos de AGRO.rar sin retocarlos. Este documento no certifica que el ejecutable sea seguro ni que compile actualmente.
 
 ## Procedencia verificada
 
@@ -27,7 +27,7 @@ Ejecutar únicamente en una **VM Windows aislada**, sin maquinaria ni interfaces
 2. Coloca sus texturas de proyecto dentro de la carpeta de recursos del ejecutable Debug.
 3. Copia encima las texturas históricas de ejecución, manteniendo la versión de ejecución cuando hay diferencias (por ejemplo `grass.jpg`).
 4. Crea **dos alias solo en la copia de laboratorio** (`botton` a partir de `bottom`) para satisfacer las rutas que aparecen en `Principal.vb`.
-5. Comprueba referencias DLL conocidas sin instalarlas ni descargarlas.
+5. Admite opcionalmente importar a **la copia privada** del laboratorio las 12 DLL recuperadas por el propietario y registra sus SHA-256; no las instala ni descarga desde Internet.
 6. **No ejecuta** la computadora agrícola. La compilación con MSBuild es optativa y requiere `-Build`.
 
 ## Obstáculos de compilación por comprobar
@@ -38,7 +38,7 @@ Ejecutar únicamente en una **VM Windows aislada**, sin maquinaria ni interfaces
 - Existen referencias a certificados `.pfx` históricos no redistribuidos. No debe recrearse ni subirse material sensible de firma; el script de build propone desactivar la generación de manifiestos.
 - Algunas bibliotecas usan rutas locales fuera del árbol del proyecto. Deben restaurarse legítimamente, sin subir DLL con licencias desconocidas.
 
-**No se realizó una compilación de Windows ni se ejecutaron simuladores o dispositivos** desde este entorno Linux.
+**No se realizó una compilación de Windows ni se ejecutaron los simuladores VB.NET históricos o dispositivos** en esta recuperación. El banco nuevo Node.js tuvo [55/55 pruebas offline](../../../docs/ESTADO_ACTUAL.md) al 02/12/2026, sin hardware.
 
 ## Validación del material
 

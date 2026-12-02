@@ -16,12 +16,11 @@ Objetivo: **compilar el programa original sin reescribirlo**. Procedimiento manu
 
 Trabajar únicamente en una **VM Windows aislada**, sin equipos CAN, sensores, motores, GNSS físico o sembradoras conectadas. Preparar Visual Studio/MSBuild que soporte VB.NET y el paquete de referencia **.NET Framework 4.5.1**, plataforma **x86**.
 
-La rama que contiene los fuentes del PR #5 más recursos del PR #9 es:
-**feat/recursos-vrt-iii-y-entorno-lab**.
+Los fuentes de VRT III y todos sus recursos del PR #5 y #9 **ya están en `main`**. No es necesario trabajar sobre los antiguos PR:
 
 ~~~powershell
 git fetch origin
-git switch -c laboratorio-vrt-iii origin/feat/recursos-vrt-iii-y-entorno-lab
+git switch -c laboratorio-vrt-iii origin/main
 ~~~
 
 ## 2. Auditoría estática
@@ -59,4 +58,4 @@ El script crea **otra carpeta nueva** de laboratorio, nunca sobreescribe la ante
 
 Revisar AGRO_preflight.json y AGRO_build.log. Si se comparten para diagnóstico, borrar primero rutas de usuario o datos sensibles. No remitir certificados, bases SQLite reales, claves, ejecutables ni DLL.
 
-**Estado:** scripts entregados, todavía **no probados en Windows**. La integridad CRC y SHA-256 de las doce DLL se verificó mediante extracción estática del RAR. Ver también docs/compilacion/DEPENDENCIAS_VRT_III.md.
+**Estado al 02/12/2026:** los scripts están integrados en main; todavía **no se probaron en Windows**. Los 31 archivos fuente declarados para compilación, los 3 RESX y los 21 Content están incluidos en GitHub. La integridad CRC y SHA-256 de las doce DLL se verificó mediante extracción estática del RAR. Ver también [inventario de las 12 DLL privadas](../../docs/compilacion/DEPENDENCIAS_VRT_III.md) y [estado general](../../docs/ESTADO_ACTUAL.md).

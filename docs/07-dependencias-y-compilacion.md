@@ -1,5 +1,7 @@
 # Compilación histórica de AGRO VRT III
 
+Véase [estado verificado de AGRO](ESTADO_ACTUAL.md). Que la fuente esté en GitHub no significa que el código compiló ni que se validó sobre maquinaria.
+
 **El código principal y sus recursos YA ESTÁN EN GITHUB. La compilación no fue verificada aún.**
 
 ## Proyecto recuperado

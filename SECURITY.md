@@ -1,5 +1,7 @@
 # Seguridad — archivo histórico AGRO
 
+Para distinguir el material ya incorporado, las bibliotecas externas excluidas y las pruebas realizadas, consultar [estado actual](docs/ESTADO_ACTUAL.md). Ni el código principal ni los simuladores históricos se han certificado para uso agrícola.
+
 El repositorio conserva código de investigación y operación agrícola de 2015–2018. **No está validado para actuar sobre máquinas, motores, GPS conectado, CAN real, dosificación ni pilotos automáticos.** Una compilación satisfactoria no implica seguridad funcional.
 
 ## Informar vulnerabilidades o datos sensibles
@@ -15,4 +17,4 @@ Para errores ordinarios de documentación, formatos NMEA o simuladores sintétic
 - Los generadores nuevos de `tools/simulacion-offline` solo trabajan en memoria y archivos ficticios; no conectan dispositivos.
 - Toda compilación de proyectos históricos debe realizarse en VM Windows aislada y con snapshot.
 - No conectar hardware agrícola, adaptadores CANUSB/LAWICEL, motores ni puertos de dispositivos reales durante el rescate.
-- El material se publica como **archivo histórico, sin soporte operativo ni certificación**.
+- El material está **preparado como archivo histórico**, sin soporte operativo ni certificación. En GitHub el repositorio figura aún **privado** al 02/12/2026; si se hace público, estas advertencias continúan vigentes.
