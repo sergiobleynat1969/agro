@@ -43,7 +43,7 @@ La variante VRT III se eligió como **instantánea de preservación**, no porque
 
 Los módulos históricos se conservaron sin cambiar sus algoritmos; la única alteración expresamente registrada en el fuente principal es la sanitización de las dos constantes criptográficas. Los recursos gráficos conservaron sus variantes y hashes originales. Véase [recuperación de recursos y entorno](RECUPERACION_RECURSOS_Y_LAB.md).
 
-**El repositorio no concede todavía una licencia abierta de reutilización.** La publicación de archivos no implica derechos sobre DLL de terceros, controladores, firmware o diseños electrónicos de colaboradores.
+**Autor del desarrollo original: Sergio Bleynat. Licencia: [Apache 2.0](../../../LICENSE)** para el código y recursos originales de este árbol. No incluye derechos sobre DLL de terceros, ni sobre firmware o diseños electrónicos que no están en GitHub.
 
 **No utilizar este software para operar sembradoras, motores, cortes, dosificadores ni equipos físicos.** La preservación no constituye certificación de seguridad funcional.
 

@@ -34,4 +34,4 @@ Por eso **ya no es correcto** afirmar que faltan `Principal.vb`, el archivo de p
 
 ## Límites
 
-Se trata de **preservación histórica**, no una aplicación certificada. No conectar la copia a maquinaria, CAN, actuadores ni pilotos automáticos. No se ha concedido una licencia de código abierto general.
+Se trata de **preservación histórica**, no una aplicación certificada. No conectar la copia a maquinaria, CAN, actuadores ni pilotos automáticos. El código original de Sergio Bleynat incluido en GitHub está bajo [Apache License 2.0](../../../LICENSE); las DLL externas y componentes no incluidos conservan sus propios derechos.

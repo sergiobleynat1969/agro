@@ -4,7 +4,7 @@ Este documento es la **referencia del estado actual de main**, no de una etapa i
 
 | Elemento | Estado |
 |---|---|
-| GitHub | sergiobleynat1969/agro, **privado** al verificarlo; decisión de apertura pública ya tomada |
+| GitHub | [sergiobleynat1969/agro](https://github.com/sergiobleynat1969/agro), **público** (comprobado el 2/12/2026) |
 | Pull requests #1, #5, #8, #9 y #10 | **Fusionados y cerrados** |
 | Aplicación principal | Principal.vb, Principal.Designer.vb y Principal.resx **presentes** |
 | VRT III | 32 fuentes .vb, solución computadora.sln y proyecto computadora.vbproj **presentes** |
@@ -18,7 +18,7 @@ Este documento es la **referencia del estado actual de main**, no de una etapa i
 | Compilación histórica en Windows | **Pendiente, no verificada** |
 | Comparación con la tablet de campo | **Pendiente, variante exacta no identificada** |
 | Firmware, PCB y esquemáticos | **No incorporados** |
-| Licencia general de reutilización | **No elegida**; visibilidad pública no equivale a licencia libre |
+| Licencia del contenido propio | **Apache License 2.0**; copyright Sergio Bleynat; terceros excluidos |
 
 ## Qué es AGRO hoy
 
@@ -40,6 +40,6 @@ En Principal.vb, dos valores de la clave y el IV TripleDES originales fueron sus
 
 ## Publicación y mantenimiento
 
-La decisión del responsable de abrir el repositorio es expresa; la última consulta administrativa indica que GitHub **todavía lo muestra privado**. No se dispone en esta conexión de la acción administrativa para cambiar la visibilidad. El repositorio tampoco tiene todavía una licencia abierta general.
+El repositorio **ya es público** y el desarrollo propio de **Sergio Bleynat** se distribuye bajo [Apache License 2.0](../LICENSE), con [NOTICE](../NOTICE). Los componentes de terceros no incluidos conservan sus derechos.
 
 Los informes fechados se conservan como evidencia de la etapa correspondiente. Si cambia un dato, actualizar este archivo y los README, sin transformar pruebas antiguas en validaciones actuales.

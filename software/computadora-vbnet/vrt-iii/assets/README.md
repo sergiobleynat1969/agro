@@ -8,4 +8,4 @@ Carpeta **assets/legacy-runtime/Textures/**: 71 recursos tomados de la carpeta b
 
 No combinar las carpetas manualmente ni reemplazar los originales. Consultar [el procedimiento de laboratorio](../../../../scripts/windows/README.md) y el [manifiesto SHA-256](SHA256SUMS.tsv).
 
-Fuente: AGRO.rar aportado por el autor. Gráficos autorizados por el autor original; licencia libre general todavía por definir. No usar el sistema para operar maquinaria sin pruebas y controles de seguridad.
+Fuente: AGRO.rar aportado por el autor. Gráficos originales de Sergio Bleynat publicados bajo [Apache License 2.0](../../../../LICENSE). Las bibliotecas de terceros quedan fuera. No usar el sistema para operar maquinaria sin pruebas y controles de seguridad.

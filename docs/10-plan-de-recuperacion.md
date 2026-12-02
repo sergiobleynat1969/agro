@@ -46,8 +46,9 @@ Esta recuperación **no acredita que compile**, que el mecanismo de licencia fun
 - [x] Consolidar los cinco PR históricos en `main`, sin perder fuentes ni recursos originales.
 - [x] Publicar una descripción clara del contenido realmente recuperado y las limitaciones de uso.
 - [x] Revisar preliminarmente secretos, recursos y materiales sensibles en el material incorporado.
-- [ ] **Cambiar administrativamente la visibilidad de privado a público en GitHub**, si todavía no se hizo.
-- [ ] Acordar permisos/licencias por subsistema con los titulares y completar créditos.
-- [ ] Incorporar firmware, esquemáticos y otras variantes solo cuando existan derechos y material recuperable.
+- [x] **Repositorio público** desde diciembre de 2026 (visibilidad verificada).
+- [x] **Software, gráficos y documentación de autoría propia: Sergio Bleynat, Apache License 2.0.**
+- [ ] Identificar permisos de los materiales de terceros no incluidos, y completar atribución de hardware/firmware ajenos si se recuperan.
+- [ ] Incorporar firmware, esquemáticos y otras variantes cuando estén disponibles y se verifique su procedencia y derechos.
 
 **No son requisitos para la visibilidad pública**: conseguir que compile en un entorno moderno, reescribir los algoritmos, crear una UI nueva, instalar GitHub Actions ni recuperar todo el firmware. La falta de pruebas impide **operar maquinaria**, no documentar públicamente el proyecto histórico.

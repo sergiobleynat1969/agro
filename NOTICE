@@ -1,0 +1,16 @@
+AGRO — Computadora agrícola de precisión
+Copyright © Sergio Bleynat
+
+El desarrollo original de AGRO incluido en este repositorio, sus algoritmos,
+el código VB.NET de VRT III, las gráficas originales de interfaz, los scripts,
+las herramientas nuevas de simulación y la documentación propia se publican
+bajo Apache License, Version 2.0 (ver LICENSE).
+
+Preservación histórica: desarrollo aproximadamente 2015–2018; archivo y
+publicación 2026. No está certificado ni validado para operar maquinaria.
+
+Las marcas, bibliotecas, controladores, recursos y otros elementos de terceros
+mantienen sus propios titulares y licencias. Este aviso no les otorga derechos
+sobre componentes ajenos ni cubre firmware, PCB, esquemáticos o bibliotecas no
+incluidos en el repositorio. En particular, las DLL históricas recuperadas
+permanecen fuera de GitHub.
