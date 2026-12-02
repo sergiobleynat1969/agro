@@ -10,6 +10,10 @@ Las [24 fotografías editadas de la interfaz y tres láminas](docs/galeria/READM
 
 **[Estado verificado](docs/ESTADO_ACTUAL.md): repositorio público, Apache License 2.0.** Los PR #1, #5, #8, #9 y #10 están integrados en `main`, con el código central y sus gráficos. La compilación histórica en Windows aún no está verificada.
 
+## Contacto
+
+Para consultas, colaboración o aportes al rescate histórico de AGRO: **Sergio Bleynat — [sergiobleynat@microsyst.com.ar](mailto:sergiobleynat@microsyst.com.ar)**.
+
 ## Qué contiene este repositorio
 
 | Ruta | Contenido | Estado |
