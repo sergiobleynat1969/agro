@@ -84,4 +84,4 @@ El directorio de salida debe **no existir**. Las funciones están disponibles ta
 6. Registrar resultados separados: apertura de UI, envío GPS, recepción de mensaje, checksum, conteo y pérdidas, con muestras sintéticas exclusivamente.
 7. Mantener snapshot, sin puertos USB/serie físicos, GPS real ni control de sembradora.
 
-**Estado de publicación:** el PR #10 fue **fusionado en main y cerrado**. El repositorio **sigue privado** según GitHub al 02/12/2026, pese a que la decisión de abrirlo ya fue tomada; la visibilidad requiere operación administrativa. Continúa prohibido publicar DLL/firmware ajenos sin autorización o ejecutar el sistema en maquinaria. No se utiliza GitHub Actions.
+**Estado de publicación:** el PR #10 fue **fusionado en main y cerrado**. El repositorio es **público** (visibilidad confirmada el 02/12/2026) y las herramientas propias están bajo **Apache License 2.0**, con autoría original del proyecto atribuida a **Sergio Bleynat**. Continúa prohibido publicar DLL/firmware ajenos sin autorización o ejecutar el sistema en maquinaria. No se utiliza GitHub Actions.

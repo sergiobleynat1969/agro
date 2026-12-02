@@ -2,6 +2,8 @@
 
 > **Captura: 11 de noviembre de 2026.** Fotografías tomadas por el creador del software sobre la tablet de una de las máquinas AGRO que, según su testimonio, aún funciona. La interfaz fotografiada pertenece al desarrollo histórico de aproximadamente 2015–2018. **No son fotografías tomadas en 2015.**
 
+**Autor de la interfaz original: Sergio Bleynat.** Las fotografías editadas y los montajes propios incorporados a GitHub se publican bajo [Apache License 2.0](../../LICENSE), con las condiciones indicadas en [NOTICE](../../NOTICE).
+
 El autor autorizó expresamente la publicación de estas fotografías **editadas** en el repositorio de recuperación. Este conjunto conserva imágenes fotográficas reales: recorte, reducción y sustitución visual de nombres históricos por ejemplos ficticios. **No se han usado láminas generadas por IA en esta galería.**
 
 **Estado en GitHub:** las 24 imágenes editadas y los 3 montajes ya están incorporados a `main` mediante el [PR #8 fusionado](https://github.com/sergiobleynat1969/agro/pull/8). Este material no son imágenes reconstruidas digitalmente; los originales sin editar están fuera de GitHub.
@@ -62,7 +64,7 @@ El autor autorizó expresamente la publicación de estas fotografías **editadas
 - **Sustituciones ficticias:** en las imágenes 07, 12, 13 y 14 se taparon nombres de trabajos, máquinas, lotes o configuraciones, reemplazándolos por «Trabajo Demo», «Máquina Demo» u otros ejemplos.
 - **Tres montajes:** composiciones de las fotografías editadas. No son capturas digitales directas ni ilustraciones generadas por IA.
 - **Originales:** se conservan fuera de GitHub para mantener la trazabilidad y evitar difundir nombres históricos.
-- **Autoría gráfica:** la interfaz original fue diseñada por el desarrollador en Corel, convertida a GIF y editada en Photoshop, conforme a su declaración.
+- **Autoría gráfica:** Sergio Bleynat diseñó la interfaz original en Corel, la convirtió a GIF y la editó en Photoshop, conforme a su declaración.
 - **Alcance:** que una pantalla muestre un control no acredita por sí solo su rendimiento, precisión ni que una función haya sido probada en campo. La referencia al funcionamiento actual de la máquina es testimonio de su propietario, no verificación independiente.
 
-No se concede todavía una licencia general de software/hardware abierto: su alcance requiere decisión expresa y la revisión de derechos de los distintos subsistemas.
+**Licencia del contenido propio de esta galería: Apache License 2.0.** Eso no modifica los derechos sobre marcas y recursos de terceros ni licencia hardware no incluido.

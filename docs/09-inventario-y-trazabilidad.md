@@ -1,4 +1,6 @@
-# Inventario inicial de AGRO.rar (archivo maestro)
+# Inventario inicial de AGRO.rar
+
+**Autor del software original recuperado: Sergio Bleynat.** El código propio ya incorporado a GitHub está bajo [Apache 2.0](../LICENSE). Esta licencia no implica que todo el contenido del RAR maestro (no publicado) quede automáticamente cubierto, ni concede derechos sobre DLL externas. (archivo maestro)
 
 **Estos conteos corresponden al RAR completo, no al repositorio GitHub.** En la rama `main` se recuperó la variante VRT III con 32 archivos VB.NET, proyecto/solución, formulario principal y 104 recursos gráficos. También se incorporó un banco Node.js NUEVO; las 18 aplicaciones VB.NET históricas de simulación siguen en copia privada. Véase [estado verificado](ESTADO_ACTUAL.md).
 

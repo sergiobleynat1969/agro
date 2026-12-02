@@ -1,5 +1,7 @@
 # AGRO: banco de simulación offline — versión 0.4
 
+**Código nuevo incluido en el repositorio público [AGRO](https://github.com/sergiobleynat1969/agro), bajo [Apache License 2.0](../../LICENSE), con copyright del proyecto en [NOTICE](../../NOTICE).** No controla dispositivos.
+
 **Integrado en main (PR #10 fusionado).** A fecha 02/12/2026, el paquete v0.4 pasó **55 de 55 pruebas** ejecutadas nuevamente con Node.js 22. Las herramientas nuevas solo procesan datos ficticios y archivos; **no** reproducen el firmware histórico, el modelo de control ni la cinemática exacta. Véase [estado del proyecto](../../docs/ESTADO_ACTUAL.md).
 
 Este generador NO reemplaza el simulador VB.NET ni sus algoritmos. Produce exclusivamente entradas ficticias repetibles. No abre puertos ni sockets.

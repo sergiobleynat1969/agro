@@ -1,5 +1,7 @@
 # Laboratorio Windows de AGRO VRT III
 
+**Fuentes originales de Sergio Bleynat, publicadas bajo [Apache 2.0](../../LICENSE).** Las DLL históricas ajenas y los certificados privados siguen fuera del repositorio. Ninguna licencia reemplaza pruebas de seguridad funcional.
+
 Objetivo: **compilar el programa original sin reescribirlo**. Procedimiento manual, sin GitHub Actions ni automatizaciones en maquinaria.
 
 ## 1. Entorno

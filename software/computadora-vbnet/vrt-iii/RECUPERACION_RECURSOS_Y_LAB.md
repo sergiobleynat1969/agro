@@ -1,5 +1,7 @@
 # Recuperación de recursos VRT III (auditoría estática)
 
+**Autor de los recursos gráficos originales: Sergio Bleynat.** Los 104 recursos propios incorporados a GitHub se distribuyen bajo [Apache 2.0](../../../LICENSE), preservando las versiones y hashes originales. Los derechos de materiales de terceros no están incluidos.
+
 **Estado a 02/12/2026:** los **104 recursos originales están efectivamente en main** (PR #9 fusionado), igual que `Principal.vb`, `Principal.Designer.vb` y el proyecto Visual Studio. Se restauraron recursos de AGRO.rar sin retocarlos. Este documento no certifica que el ejecutable sea seguro ni que compile actualmente.
 
 ## Procedencia verificada
