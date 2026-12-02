@@ -1,0 +1,9 @@
+RUTA_REPOSITORIO	RUTA_EN_AGRO_RAR	BYTES	SHA256	GIT_BLOB_SHA
+software/computadora-vbnet/vrt-iii/Posición/GPS.vb	Banderillero - VRT - III/computadora/Posición/GPS.vb	14946	1ef8bdc6b675d1e7db8107984651d967b653979ef36ffeb144b5f9252ed9e62b	c6f7b9c6206f19b454dcabe7daef1278a226d36d
+software/computadora-vbnet/vrt-iii/Posición/Cinematico_simplificado.vb	Banderillero - VRT - III/computadora/Posición/Cinematico_simplificado.vb	167892	adc5eee143edc6405edaa68ee58bed7ea782caa2b1de7f0f8a4d2ff1d22349f1	6d634b8963923a0be83b3bfa58cd2752dd036aa9
+software/computadora-vbnet/vrt-iii/Posición/Banderillero.vb	Banderillero - VRT - III/computadora/Posición/Banderillero.vb	216514	c079d856eb0fd7f48d7f6b9f44ef3861e0def5c4dcaf3b79462c8821348ea5a3	cbadca23e7b39f01f5d961debfa2c8833c64545d
+software/computadora-vbnet/vrt-iii/Posición/Dimensiones.vb	Banderillero - VRT - III/computadora/Posición/Dimensiones.vb	5842	cff69889273c1c7da53d3c26b059c885dc34ecf0b6d8a9d6d1b71504d0054b96	c9f35cc0df5b4b47a59458399ab3907dbcd6998a
+software/computadora-vbnet/vrt-iii/Implemento/VariableRate.vb	Banderillero - VRT - III/computadora/Implemento/VariableRate.vb	167450	9214990f1a3788c793209d9d93c7ebf0b4cb5e4814491bbff44356215a129971	ccc30f4a39508a80ab4fcd28b353164de5e0ea9a
+software/computadora-vbnet/vrt-iii/Implemento/Motores.vb	Banderillero - VRT - III/computadora/Implemento/Motores.vb	34408	77f89997a1a5af45b86eafcbb2247254a10d91eab8f8477a89edda5818fde07e	bae59de0f43e0f312faacac6a3afd7888354f24d
+software/computadora-vbnet/vrt-iii/Implemento/Sembradora.vb	Banderillero - VRT - III/computadora/Implemento/Sembradora.vb	208670	06512bfbe8952ffda07b8be451b4d440554d18321945a63c4e5e26530e673534	586a7d23408b70f3171b09a4e037ff4f6abff38b
+software/computadora-vbnet/vrt-iii/Implemento/Habilitaciones.vb	Banderillero - VRT - III/computadora/Implemento/Habilitaciones.vb	3909	61b921afd2a8632eeaa6877575c731b6bea9a6263cadfaa90d0173708023fd4d	62713789ddb7f2aeec872932137c9910309f2a8d
