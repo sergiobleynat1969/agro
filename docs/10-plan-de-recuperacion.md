@@ -1,35 +1,53 @@
-# Hoja de ruta: rescate sin reescritura
+# Hoja de ruta de AGRO — preservación sin reescritura
 
-## M0: custodia y trazabilidad
-- [x] Identificar archivo maestro y variantes.
-- [x] Localizar fuentes legibles de módulos esenciales.
-- [ ] Respaldar originales con hashes y redundancia bajo custodia de sus autores.
-- [ ] Incorporar esquemáticos, PCB y firmware solo cuando los aporten sus titulares.
+**Actualizada a diciembre de 2026.** Esta hoja muestra el estado de `main` tras integrar los PR #1, #5, #8, #9 y #10. Un paso pendiente de **compilación/ensayo** no significa que falte el **código fuente**.
 
-## M1: documentación técnica
-- [ ] Comparar diez variantes por módulo y método.
-- [ ] Identificar versión utilizada en campo.
-- [ ] Reconstruir desde los fuentes los algoritmos NMEA, cinemática, mapas, motores y sensores.
-- [ ] Especificar protocolo CAN a partir de codificador, decodificador, firmware y trazas.
+## M0. Custodia e identificación
 
-## M2: entorno reproducible
-- [ ] Recuperar herramientas .NET y dependencias legítimas.
-- [ ] Intentar compilación sin alterar originales.
-- [ ] Ejecutar simuladores en VM aislada con datos ficticios.
-- [ ] Documentar casos de curva, dosificación, zonas excluidas y fallas de comunicación.
+- [x] Inventario inicial de `AGRO.rar` y diez variantes principales.
+- [x] Localización de fuentes legibles de GPS, cinemática, mapas, sembradora, motores y gráficos.
+- [x] Manifiestos de hashes y procedencia para el árbol VRT III recuperado.
+- [ ] Garantizar una copia redundante adicional del archivo original bajo custodia de los titulares.
+- [ ] Recibir y documentar esquemáticos, PCB y firmware cuando sus autores lo permitan.
 
-## M3: preparación de la liberación
-- [ ] Autoría, titularidad, autorizaciones y licencias.
-- [ ] Revisión de secretos, datos de lotes y componentes externos.
-- [ ] Selección de un árbol de fuentes coherente, más variantes documentadas.
-- [ ] Créditos y documentos históricos autorizados.
+## M1. Recuperación del código principal VRT III — **COMPLETADA COMO PRESERVACIÓN**
 
-## M4: GitHub
-- [x] Repositorio privado creado.
-- [x] README inicial incorporado.
-- [ ] Revisar y aprobar documentación técnica.
-- [ ] Importar fuentes seguros en un PR independiente.
-- [ ] Publicar firmware/planos autorizados cuando aparezcan.
-- [ ] Decidir **expresamente** cuándo pasar a público.
+- [x] Incorporados `Principal.vb`, `Principal.Designer.vb`, `Principal.resx`.
+- [x] Incorporados `computadora.sln`, `computadora.vbproj`, `My Project`, configuración y formularios.
+- [x] Recuperados **32 archivos VB.NET**; el proyecto incluye 31 como `Compile`.
+- [x] Incorporados **104 recursos gráficos originales** con manifiesto SHA-256.
+- [x] Sanitizados dos valores de clave/IV TripleDES que se encontraban en `Principal.vb`.
+- [x] Mantener fuera del repositorio bases de trabajo reales, certificados PFX y DLL de terceros.
 
-No son requisitos: reprogramar el sistema, modernizarlo, montar CI/CD ni utilizar GitHub Actions.
+Esta recuperación **no acredita que compile**, que el mecanismo de licencia funcione ni que la variante sea la utilizada efectivamente en campo. Véase [README de VRT III](../software/computadora-vbnet/vrt-iii/README.md).
+
+## M2. Simuladores y protocolos
+
+- [x] Inventariados **18 proyectos VB.NET de simuladores** en el archivo maestro y preservados en paquete privado.
+- [x] Incorporado el banco **nuevo** Node.js de pruebas offline sintéticas GPS/NMEA, telemetría y CAN ASCII.
+- [x] Documentadas estructuras históricas de telemetría de 90 cuerpos y 8 módulos; requieren contraste operativo.
+- [ ] Incorporar los fuentes originales de los simuladores VB.NET después de revisión de datos y titularidad.
+- [ ] Comparar las variantes de protocolo con los ejecutables históricos en VM y COM virtuales.
+- [ ] Comparar diez variantes de la aplicación por algoritmos y documentar la usada en campo.
+- [ ] Contrastar firmware, CAN y controles cuando exista material autorizado; sin conexión a maquinaria durante rescate.
+
+## M3. Compilación reproducible
+
+- [x] Recuperadas doce DLL históricas del proyecto principal, conservadas en paquete **privado separado**.
+- [x] Documentadas referencias, arquitectura y pasos de compilación para VM Windows.
+- [x] Preparados scripts PowerShell manuales, aún no probados en Windows.
+- [ ] Preparar VM Windows con Visual Studio compatible y herramientas .NET Framework 4.5.1.
+- [ ] Ejecutar preflight, MSBuild y registrar errores reales.
+- [ ] Ensayar simuladores y datos ficticios sin actuadores.
+- [ ] Documentar la reproducibilidad y los límites de precisión/seguridad.
+
+## M4. Publicación y créditos
+
+- [x] Consolidar los cinco PR históricos en `main`, sin perder fuentes ni recursos originales.
+- [x] Publicar una descripción clara del contenido realmente recuperado y las limitaciones de uso.
+- [x] Revisar preliminarmente secretos, recursos y materiales sensibles en el material incorporado.
+- [ ] **Cambiar administrativamente la visibilidad de privado a público en GitHub**, si todavía no se hizo.
+- [ ] Acordar permisos/licencias por subsistema con los titulares y completar créditos.
+- [ ] Incorporar firmware, esquemáticos y otras variantes solo cuando existan derechos y material recuperable.
+
+**No son requisitos para la visibilidad pública**: conseguir que compile en un entorno moderno, reescribir los algoritmos, crear una UI nueva, instalar GitHub Actions ni recuperar todo el firmware. La falta de pruebas impide **operar maquinaria**, no documentar públicamente el proyecto histórico.
