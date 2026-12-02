@@ -2,6 +2,8 @@
 
 **Antes de intervenir, leer [el estado actual](docs/ESTADO_ACTUAL.md).** El código VRT III, su formulario principal, las imágenes y el banco nuevo de simulación ya están en `main`. No abrir issues que los describan como faltantes. Los 18 proyectos VB.NET originales de simulación y los firmware siguen fuera del repositorio.
 
+Para propuestas de colaboración y consultas, escribí a **[sergiobleynat@microsyst.com.ar](mailto:sergiobleynat@microsyst.com.ar)**; para cambios de código o documentación, preferimos Issues y PR públicos sin datos privados.
+
 El objetivo inicial es preservar **el software VB.NET original**, no reescribirlo.
 
 - Documentar siempre variante, ruta original, SHA-256, clase y método.
