@@ -14,6 +14,10 @@ Sergio Bleynat confirmó el 11 de noviembre de 2026 que diseñó personalmente l
 
 Están disponibles [los fuentes VRT III](../software/computadora-vbnet/vrt-iii/README.md), incluidas la aplicación principal y los gráficos originales, y la [galería de 24 fotografías editadas](galeria/README.md) tomadas en noviembre de 2026. Su incorporación al repositorio **no valida** los ensayos de campo ni atribuye autoría de firmware, PCB y bibliotecas de terceros. Esto no atribuye a Sergio Bleynat los derechos de bibliotecas de terceros ni de material no incorporado al repositorio.
 
+## Contacto público
+
+**Sergio Bleynat — [sergiobleynat@microsyst.com.ar](mailto:sergiobleynat@microsyst.com.ar)**. Se publica expresamente como vía de contacto para quienes quieran conocer el proyecto o contribuir a su recuperación.
+
 ## Evidencias a recopilar
 - Fechas de versiones y ensayos, ubicación y condiciones de pruebas.
 - Fotografías, videos, diagramas y resultados de campo con permiso de difusión.
