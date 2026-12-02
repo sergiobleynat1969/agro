@@ -1,17 +1,46 @@
-# Autorizaciones, licencia y publicación
+# Publicación, derechos y licencias de AGRO
 
-## Estado legal y editorial
-El repositorio `agro` está **privado**. No hay licencia abierta seleccionada. Los autores están siendo consultados sobre esquemáticos, firmware, código histórico y derechos de publicación. Respecto de las placas de motores existe acuerdo preliminar favorable, **no autorización definitiva registrada**. La situación de sensores e interfaz USB–CAN sigue por confirmar.
+## Decisión editorial
 
-## Antes de publicar cualquier código o diseño
-1. Identificar autores y **titulares** reales de cada subsistema, incluidos contratos y encargos históricos si los hubiera.
-2. Registrar por escrito qué materiales autorizan, bajo qué licencia y con qué atribución.
-3. Verificar licencias de bibliotecas, controladores, ejemplos, tipografías y documentación de terceros; excluir lo que no sea redistribuible.
-4. Escanear secretos y revisar manualmente rutas, credenciales y datos de lotes/clientes.
-5. No publicar `*.pfx`, claves, bases SQLite históricas, registros reales o el RAR maestro.
-6. Licenciar por separado cuando corresponda: software (GPL/Apache/MIT u otra), hardware (p. ej. CERN-OHL) y documentación (p. ej. CC BY), **siempre previa aprobación de titulares**.
+**Diciembre de 2026: se decidió publicar el material histórico propio ya recuperado sin esperar a que compile o esté completo.** La publicación documenta el estado real del proyecto, sus limitaciones, los algoritmos y las fuentes, sin presentarlo como producto agrícola operativo ni como sistema certificado.
 
-## Fases
-**Privado documentación → privado fuentes revisadas → simuladores sintéticos → hardware/firmware autorizado → decisión explícita de publicación pública.**
+La apertura del repositorio requiere una acción administrativa independiente de los commits. Este documento describe el **material listo para hacerse visible**, no certifica que la visibilidad pública ya se haya aplicado.
 
-Que el repositorio sea accesible a colaboradores no implica permiso para copiar, redistribuir o aplicar una licencia libre por cuenta propia.
+## Material incluido en main
+
+- Código VB.NET VRT III recuperado: 32 archivos de fuente, solución, proyecto, formularios y configuración, con sanitización documentada de dos valores TripleDES de licenciamiento histórico.
+- 104 recursos gráficos originales con procedencia y SHA-256, y 24 fotografías reales **editadas** más tres montajes.
+- Banco nuevo de simulación y auditoría Node.js exclusivamente offline (GPS NMEA, CAN ASCII, telemetría y sesiones ficticias), documentos y scripts de VM Windows.
+- Inventarios y análisis históricos, sin garantía de que la variante de código coincida exactamente con la tablet que aún funcionaba en noviembre de 2026.
+
+## Fuera de la publicación por razones concretas
+
+- **Certificados, secretos y datos reales:** PFX, contraseñas, claves, bases SQLite de lotes, registros identificables y archivos de licencias de instalación reales.
+- **Dependencias binarias de terceros:** DLL/instaladores/drivers antiguos, hasta verificar permisos de redistribución. Las rutas de referencia a DLL en proyectos VB.NET son solo referencias históricas.
+- **Simuladores originales archivados aún sin importar:** 18 proyectos, 255 archivos textuales conservados en ZIP privado. El banco Node.js incluido es nuevo y NO sustituye su código.
+- **Firmware, esquemáticos, PCB y diseños electrónicos de colaboradores:** pendientes de recibir y/o de contar con una autorización verificable.
+- **AGRO.rar completo:** contiene variantes y materiales de procedencia heterogénea, no aptos para subir en bloque sin clasificación.
+
+## Licencia de reutilización
+
+**No se seleccionó aún una licencia abierta.** La visibilidad pública permite estudiar el archivo, pero **no concede por sí sola permiso general para reutilizar, modificar o redistribuir** los derechos reservados. La licencia deberá acordarse con los titulares y puede ser diferente para software, documentación y hardware. No afirmar que todo es «open source» antes de registrar esos permisos.
+
+Los colaboradores conservan los derechos que les correspondan. La declaración del desarrollador sobre su autoría gráfica no equivale a una licencia sobre bibliotecas y controladores de terceros ni sobre firmware y placas de otros autores.
+
+## Auditoría preliminar de divulgación (02/12/2026)
+
+1. Se revisaron los **cinco PR** del rescate y sus versiones; el PR #5 introdujo `Principal.vb` con las dos constantes TripleDES previamente anonimizadas, sin publicarlas en un commit previo del PR.
+2. Se inspeccionaron los **32 archivos VB.NET** de la variante seleccionada, `app.config`, `Settings.settings`, formularios/resx y archivos de proyecto buscando patrones de claves, correos, direcciones y contraseñas. No se identificaron claves activas ni datos reales reconocibles en esos archivos. Esto es un control estático, no auditoría infalible.
+3. La galería procede de versiones recortadas/sanitizadas de fotos tomadas en noviembre de 2026; los originales de las fotos no se incorporaron a GitHub.
+4. El árbol de `main` no contiene archivos con extensiones habituales de certificados, bases históricas, paquetes de archivo o DLL.
+5. Sigue pendiente examinar cualquier archivo nuevo que se incorpore después, incluidas nuevas variantes del RAR.
+
+**La publicación no implica verificación absoluta de privacidad ni de licencias.** Si se detectara información sensible tras abrir el repositorio, eliminarla solo del último commit no bastaría: debe actuarse sobre el historial y cualquier copia obtenida por terceros.
+
+## Seguridad
+
+Nunca usar el VB.NET histórico para accionar sembradoras, motores, mecanismos de corte, fertilizantes o pilotos automáticos sin revisión independiente, seguridad funcional, simulación e instrumentación real. La compilación no convierte esta versión en software de operación.
+
+## Próximos aportes
+
+Se pueden incorporar errores de compilación, ensayos reproducibles, propuestas de documentación y código original adicional que haya sido revisado para datos y derechos. El objetivo es **preservar y permitir el estudio sin cambiar silenciosamente los originales**.
