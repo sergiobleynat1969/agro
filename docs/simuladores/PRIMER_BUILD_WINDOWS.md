@@ -36,7 +36,7 @@ Las soluciones históricas de los tres proyectos prioritarios declaran **Visual 
 ### Lo que aún NO debe hacerse
 
 - No utilizar puertos COM reales ni CANUSB, ni abrir el autopiloto.
-- No enviar tramas SLCAN a hardware; la herramienta de pruebas de este PR solo **analiza texto**, no transmite.
+- No enviar tramas SLCAN a hardware; la herramienta nueva de pruebas incorporada a main solo **analiza texto**, no transmite.
 - No ejecutar EXE antiguos descargados ni instaladores MSI/setup.
 - No publicar las DLL de terceros o firmware sin revisar licencias.
 - No confundir las trayectorias ficticias del generador Node.js con validaciones de la precisión de AGRO.
