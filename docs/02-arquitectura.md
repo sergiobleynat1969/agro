@@ -18,6 +18,8 @@ flowchart TD
   DB[SQLite] <--> GRAF
 ```
 
+**Fuentes disponibles:** [VRT III con `Principal.vb`, solución y gráficos](../software/computadora-vbnet/vrt-iii/README.md); [mapa de código real](03-mapa-codigo.md). El diagrama **no muestra un sistema reconstruido o probado**: representa la arquitectura histórica inferida.
+
 **Advertencia:** es una vista conceptual. El límite exacto entre los cálculos de PC y firmware, el ciclo temporal, los reintentos y los estados seguros solo pueden afirmarse tras analizar código y trazas.
 
 ## Evidencia de módulos

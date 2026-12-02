@@ -1,4 +1,8 @@
-# Simuladores, herramientas y ensayos históricos
+# Simuladores históricos y banco nuevo de ensayos AGRO
+
+**Situación real:** el archivo maestro permitió recuperar **18 proyectos VB.NET y 255 archivos textuales**, preservados en un ZIP privado **fuera de main**. En GitHub sí está el [banco NUEVO Node.js](../tools/simulacion-offline/README.md), con NMEA, telemetría L…Z/F, inspección de CAN ASCII y auditoría de escenarios sintéticos: **55/55 pruebas locales verificadas el 2/12/2026**. Las pruebas no equivalen a ejecutar los simuladores originales o el firmware.
+
+Véase [inventario de los originales](simuladores/INVENTARIO_HISTORICO.md) y [auditoría v0.4](simuladores/AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).
 
 ## Familias encontradas en AGRO.rar
 | Nombre de carpeta o proyecto | Interpretación inicial |
@@ -22,4 +26,4 @@ Los autores recuerdan simuladores de GPS, red de sensores y dinámica. **La pres
 5. Probar mensajes corruptos, pérdida de GPS y pérdida de CAN.
 6. Publicar datos ficticios reproducibles, resultados y límites de validez; nunca mapas de lotes privados sin autorización.
 
-Los ensayos históricos se diferencian de las pruebas nuevas que se realicen en simulación.
+Los ensayos históricos se diferencian de las pruebas nuevas del banco de simulación; **los originales VB.NET no se compilaron aún en Windows**.

@@ -1,6 +1,8 @@
 # Visión y alcance
 
-**Propósito:** preservar y eventualmente abrir una computadora agrícola de precisión desarrollada en Argentina. El material histórico está en VB.NET/Windows Forms y comprende algoritmos, simuladores, pruebas y comunicaciones con hardware propio. No se propone reescribirlo.
+**Estado documental:** la fuente principal VRT III, los formularios y los recursos ya están en `main`; véase [estado actual](ESTADO_ACTUAL.md). La apertura pública del repositorio está aprobada, pero la visibilidad de GitHub aún aparece privada. No hay pruebas funcionales de Windows.
+
+**Propósito:** preservar y documentar una computadora agrícola de precisión desarrollada en Argentina. El material histórico está en VB.NET/Windows Forms y comprende algoritmos, simuladores, pruebas y comunicaciones con hardware propio. No se propone reescribirlo.
 
 ## Capacidades declaradas por sus desarrolladores (a contrastar con fuentes y ensayos)
 - Dosificación individual de semillas por cuerpo de siembra mediante motores paso a paso.

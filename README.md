@@ -8,6 +8,8 @@ La computadora fue desarrollada en **VB.NET / Windows Forms**, con SQLite, visua
 
 Las [24 fotografías editadas de la interfaz y tres láminas](docs/galeria/README.md) fueron tomadas el **11 de noviembre de 2026** en la tablet de una máquina que continuaba funcionando según el autor. Los identificadores privados visibles fueron sustituidos por ejemplos ficticios.
 
+**Estado verificado y alcance exacto:** [documentación actualizada al 2 de diciembre de 2026](docs/ESTADO_ACTUAL.md). Los PR #1, #5, #8, #9 y #10 están integrados en `main`. **El código de la aplicación central y sus gráficos sí están incluidos.** La compilación histórica en Windows todavía no se verificó. Al consultar GitHub el repositorio sigue **privado**, aunque su apertura pública ya fue aprobada y requiere cambiar la visibilidad desde Settings.
+
 ## Qué contiene este repositorio
 
 | Ruta | Contenido | Estado |
