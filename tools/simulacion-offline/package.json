@@ -1,0 +1,27 @@
+{
+  "name": "agro-gps-fixtures-offline",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fixtures": "node src/generate.mjs",
+    "fixtures:telemetry": "node src/generate-telemetry.mjs",
+    "inspect:telemetry": "node src/inspect-telemetry.mjs",
+    "fixtures:all": "npm run fixtures && npm run fixtures:telemetry",
+    "scenario:straight": "node src/run-scenario.mjs straight 60 normal",
+    "scenario:curve": "node src/run-scenario.mjs curve 60 normal",
+    "scenario:lossy": "node src/run-scenario.mjs curve 60 lossy",
+    "scenario:stop": "node src/run-scenario.mjs stop 60 normal",
+    "audit": "node src/run-audit.mjs",
+    "audit:straight": "node src/run-audit.mjs straight 60 normal",
+    "audit:curve": "node src/run-audit.mjs curve 60 normal",
+    "audit:stop": "node src/run-audit.mjs stop 60 normal",
+    "audit:lossy": "node src/run-audit.mjs curve 60 lossy",
+    "audit:gap": "node src/run-audit.mjs curve 60 gap",
+    "export:tape": "node src/export-scenario.mjs"
+  }
+}
