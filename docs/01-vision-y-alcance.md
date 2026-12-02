@@ -1,6 +1,6 @@
 # Visión y alcance
 
-**Estado documental:** la fuente principal VRT III, los formularios y los recursos ya están en `main`; véase [estado actual](ESTADO_ACTUAL.md). La apertura pública del repositorio está aprobada, pero la visibilidad de GitHub aún aparece privada. No hay pruebas funcionales de Windows.
+**Autor: Sergio Bleynat. Estado documental:** fuente principal VRT III, formularios y recursos en `main`; repositorio **público bajo Apache License 2.0**, con las exclusiones de terceros que se detallan en [publicación y licencias](08-publicacion-licencias.md). No hay pruebas funcionales de Windows. Véase [estado actual](ESTADO_ACTUAL.md).
 
 **Propósito:** preservar y documentar una computadora agrícola de precisión desarrollada en Argentina. El material histórico está en VB.NET/Windows Forms y comprende algoritmos, simuladores, pruebas y comunicaciones con hardware propio. No se propone reescribirlo.
 

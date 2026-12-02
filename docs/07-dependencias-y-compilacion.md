@@ -1,5 +1,7 @@
 # Compilación histórica de AGRO VRT III
 
+**Autor del programa original: Sergio Bleynat; código publicado bajo [Apache 2.0](../LICENSE).** Las bibliotecas de terceros no incluidas conservan sus licencias y derechos.
+
 Véase [estado verificado de AGRO](ESTADO_ACTUAL.md). Que la fuente esté en GitHub no significa que el código compiló ni que se validó sobre maquinaria.
 
 **El código principal y sus recursos YA ESTÁN EN GITHUB. La compilación no fue verificada aún.**

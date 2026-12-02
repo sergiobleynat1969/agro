@@ -23,4 +23,6 @@
 19. [Banco nuevo Node.js: auditoría de 55 pruebas offline](simuladores/AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).
 20. [Galería fotográfica sanitizada](galeria/README.md).
 
+**Autor de AGRO: Sergio Bleynat.** Repositorio público; contenido propio bajo [Apache License 2.0](../LICENSE). Ver [NOTICE](../NOTICE) y [derechos y exclusiones](08-publicacion-licencias.md).
+
 Los informes de noviembre reflejan etapas del rescate. Para el contenido y estado de main hay que consultar ESTADO_ACTUAL.md. El proyecto sigue sin compilación histórica verificada y **no está habilitado para operar maquinaria**.

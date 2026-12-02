@@ -1,4 +1,6 @@
-# Las diez variantes identificadas
+# Las diez variantes históricas identificadas
+
+**Autor del desarrollo original preservado: Sergio Bleynat.** La variante VRT III **incluida** en GitHub es pública bajo Apache License 2.0; las otras variantes del RAR **no están publicadas** y no reciben automáticamente una licencia mediante este repositorio.
 
 1. `Banderillero - VRT - II`
 2. `Banderillero - VRT - II (prueba nueva decodificacion sin task)`

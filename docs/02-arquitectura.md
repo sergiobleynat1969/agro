@@ -1,5 +1,7 @@
 # Arquitectura funcional original (reconstrucción preliminar)
 
+**Desarrollo original de Sergio Bleynat, publicado bajo Apache 2.0.** Este es un diagrama documental, no un esquema de seguridad validado para maquinaria. [Estado y derechos](08-publicacion-licencias.md).
+
 ```mermaid
 flowchart TD
   NMEA[GNSS/NMEA] --> DEC[Decodificador y validación]

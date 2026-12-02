@@ -17,4 +17,4 @@ Para errores ordinarios de documentación, formatos NMEA o simuladores sintétic
 - Los generadores nuevos de `tools/simulacion-offline` solo trabajan en memoria y archivos ficticios; no conectan dispositivos.
 - Toda compilación de proyectos históricos debe realizarse en VM Windows aislada y con snapshot.
 - No conectar hardware agrícola, adaptadores CANUSB/LAWICEL, motores ni puertos de dispositivos reales durante el rescate.
-- El material está **preparado como archivo histórico**, sin soporte operativo ni certificación. En GitHub el repositorio figura aún **privado** al 02/12/2026; si se hace público, estas advertencias continúan vigentes.
+- El repositorio es **público bajo Apache 2.0 para el contenido propio**, y se conserva como archivo histórico **sin soporte operativo ni certificación**. El autor del desarrollo original es **Sergio Bleynat**. Estas advertencias continúan vigentes.

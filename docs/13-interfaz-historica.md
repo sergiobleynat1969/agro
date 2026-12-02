@@ -2,9 +2,9 @@
 
 ## Autoría declarada de las gráficas
 
-El autor del software original confirmó el 11 de noviembre de 2026 que **diseñó personalmente los gráficos de la interfaz en Corel**, los convirtió a **GIF** y posteriormente los **editó en Photoshop**. También autorizó utilizar ese material gráfico en el proceso de recuperación y publicación del proyecto AGRO.
+**Sergio Bleynat**, autor del desarrollo original de AGRO, confirmó el 11 de noviembre de 2026 que **diseñó personalmente los gráficos de la interfaz en Corel**, los convirtió a **GIF** y posteriormente los **editó en Photoshop**. También autorizó utilizar ese material gráfico en el proceso de recuperación y publicación del proyecto AGRO.
 
-Este testimonio permite atribuir las gráficas originales de la aplicación a su creador. **No equivale a una revisión de licencias de DLL, bibliotecas, controladores, tipografías u otros materiales de terceros**, ni a autorización sobre diseños electrónicos o firmware realizados por colaboradores.
+Las gráficas originales de la aplicación incorporadas a GitHub se atribuyen a **Sergio Bleynat** y se publican bajo [Apache 2.0](../LICENSE). **No equivale a una revisión de licencias de DLL, bibliotecas, controladores, tipografías u otros materiales de terceros**, ni a autorización sobre diseños electrónicos o firmware realizados por colaboradores.
 
 Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por el autor del software sobre la tablet de una de las máquinas que **todavía funciona**, según su testimonio. Documentan una interfaz del desarrollo histórico de aproximadamente 2015–2018, pero **no fueron capturadas en 2015**. Llegaron en dos lotes de 20 y 4 imágenes. La variante exacta del ejecutable aún está pendiente de identificar. Sus versiones recortadas/sanitizadas, con nombres ficticios, ya están incorporadas a [`main`](galeria/README.md) mediante el [PR #8 fusionado](https://github.com/sergiobleynat1969/agro/pull/8); los originales no se subirán sin editar.
 
@@ -45,4 +45,4 @@ Las **24 fotografías originales fueron tomadas el 11 de noviembre de 2026** por
 5. Publicar la galería histórica con pies que indiquen versión, fecha confirmada o aproximada y explicación de los controles.
 6. Conservar los GIF originales incluso si en el futuro se crea una presentación de documentación moderna.
 
-La autoría de las gráficas fue afirmada expresamente por el desarrollador. La decisión sobre la licencia libre definitiva sigue pendiente.
+La autoría de las gráficas originales corresponde a **Sergio Bleynat** y el contenido propio está publicado bajo [Apache License 2.0](../LICENSE). No se alteran los derechos de los componentes de terceros.

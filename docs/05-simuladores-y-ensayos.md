@@ -1,5 +1,7 @@
 # Simuladores históricos y banco nuevo de ensayos AGRO
 
+**Autor del desarrollo histórico propio: Sergio Bleynat.** El banco nuevo de Node.js incorporado a GitHub se distribuye bajo [Apache 2.0](../LICENSE). Los proyectos VB.NET originales inventariados en ZIP privado **no se publican todavía**, ni se incluyen los componentes ajenos de Lawicel/CANUSB.
+
 **Situación real:** el archivo maestro permitió recuperar **18 proyectos VB.NET y 255 archivos textuales**, preservados en un ZIP privado **fuera de main**. En GitHub sí está el [banco NUEVO Node.js](../tools/simulacion-offline/README.md), con NMEA, telemetría L…Z/F, inspección de CAN ASCII y auditoría de escenarios sintéticos: **55/55 pruebas locales verificadas el 2/12/2026**. Las pruebas no equivalen a ejecutar los simuladores originales o el firmware.
 
 Véase [inventario de los originales](simuladores/INVENTARIO_HISTORICO.md) y [auditoría v0.4](simuladores/AUDITORIA_Y_REPLAY_OFFLINE_2026-11-18.md).

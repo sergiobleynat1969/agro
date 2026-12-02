@@ -11,4 +11,4 @@ El objetivo inicial es preservar **el software VB.NET original**, no reescribirl
 - Proponer cambios mediante Issues y PR. No alterar silenciosamente algoritmos originales.
 - Usar simuladores y laboratorio aislado antes de cualquier prueba física.
 
-Los créditos, titulares y licencias definitivos están pendientes de acuerdo. No existe licencia abierta general todavía; el repositorio aún está privado en la última verificación. **No se necesitan GitHub Actions** para contribuir; para pruebas locales del banco Node.js usar `cd tools/simulacion-offline && npm test` (55/55 en el ensayo verificado del 02/12/2026).
+**Autor del software original: Sergio Bleynat.** El repositorio es público y el contenido propio se distribuye bajo [Apache 2.0](LICENSE). Las contribuciones nuevas deben respetar esa licencia y declarar derechos/atribución de terceros; ninguna biblioteca o firmware externo queda relicenciado por aparecer aquí. **No se necesitan GitHub Actions** para contribuir; para pruebas locales del banco Node.js usar `cd tools/simulacion-offline && npm test` (55/55 en el ensayo verificado del 02/12/2026).

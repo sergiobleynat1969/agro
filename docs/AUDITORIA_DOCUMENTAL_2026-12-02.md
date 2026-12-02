@@ -1,5 +1,7 @@
 # AGRO — Auditoría documental del 2 de diciembre de 2026
 
+> **Actualización posterior, 02/12/2026:** luego de redactar este informe, el responsable hizo **público** el repositorio y confirmó la autoría original a nombre de **Sergio Bleynat**. Se agregó **Apache License 2.0**, un archivo NOTICE y se corrigieron las referencias de licencia y titularidad en la documentación. Las menciones al estado privado o a la ausencia de licencia más abajo describen el momento inicial de esta auditoría y **ya no son el estado vigente**. Véase [ESTADO_ACTUAL.md](ESTADO_ACTUAL.md).
+
 **Alcance:** lectura directa de main y de los PR #1, #5, #8, #9 y #10 ya fusionados. Se revisaron 34 archivos Markdown de historia, arquitectura, fuentes, compilación, simuladores, fotografías y seguridad, además de tres plantillas de Issues. Se inspeccionaron 154 referencias Markdown en esos 34 documentos: **cero enlaces internos/relativos sin destino en el árbol GitHub**. Las URL externas no se validaron.
 
 **Prueba repetida:** el banco de simulación offline v0.4 del ZIP conservado ejecutó 55 pruebas con Node.js 22 el 02/12/2026: **55 aprobadas, 0 fallidas**. Esto no implica compilación VB.NET ni ejecución del firmware.
